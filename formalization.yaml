@@ -18,12 +18,12 @@ sources:
   - title: "Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox"
+    id: "https://doi.org/10.5281/zenodo.25250032"
     type: paper
-    location: "https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox"
+    location: "https://doi.org/10.5281/zenodo.25250032"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint. Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements in pure-kernel Lean 4; two elementary supporting lemmas have written proofs in the preprint. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint. Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements in pure-kernel Lean 4; two elementary supporting lemmas have written proofs in the preprint. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox."
   - title: "Learning to give checkable answers with prover-verifier games"
     authors:
       - "Cem Anil"

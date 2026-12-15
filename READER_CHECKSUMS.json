@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "CalibratedPvgRefinementParadox/fidelity.json",
+      "source_sha256": "a6425c2269937f6467770fb570f906e314c4821c42bc55ccc46bf593ffcc4384",
+      "source_lines": 1338,
+      "reader_sha256": "9dd27d57e5695c38ae66667f1e1c669493263cf4b35c71aa6f6eb8c1733743e8",
+      "reader_lines": 1245,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CalibratedPvgRefinementParadox/receipt.json",
+      "source_sha256": "e336e6828616e23a1afd6025d175543c5c52bae048ff9fc962e2059a3f67b34b",
+      "source_lines": 3212,
+      "reader_sha256": "7639abce9f618d49961b32fad117e574d69a8916af70b34e9e0a932f63982242",
+      "reader_lines": 2819,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "a7c9a6fdf5867a5a15c679859556b10f76b94adb36c5543df9f5c4ff1a313445",
+      "source_lines": 46,
+      "reader_sha256": "f0d2f8b723b6c73b4f3b9427db0f56ba57b0e47401afb9276d2e93c34e2edf0e",
+      "reader_lines": 48,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4",
+      "source_lines": 117,
+      "reader_sha256": "e56dbc4503674a724d37030458a014fc6d7728ad7a8b448117fb607c3048de4f",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

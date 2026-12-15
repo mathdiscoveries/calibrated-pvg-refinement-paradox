@@ -1,0 +1,21 @@
+name = "CalibratedPvgRefinementParadox"
+version = "0.1.0"
+defaultTargets = ["CalibratedPvgRefinementParadox", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CalibratedPvgRefinementParadox"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

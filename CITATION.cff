@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games"
+abstract: "Generated and checked by AI systems directed by the author. Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements in pure-kernel Lean 4. No human mathematician has yet refereed the proof."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: "Apache-2.0"
+url: "https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox"

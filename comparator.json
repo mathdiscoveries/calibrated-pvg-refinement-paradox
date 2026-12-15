@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CalibratedPvgRefinementParadox.calibrated_metric_identities",
+    "CalibratedPvgRefinementParadox.fixed_laws_refinement_monotone",
+    "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+    "CalibratedPvgRefinementParadox.single_helpful_binary_coarse_monotone",
+    "CalibratedPvgRefinementParadox.helpful_minimal_paradox",
+    "CalibratedPvgRefinementParadox.sneaky_minimal_paradox",
+    "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+    "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+    "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+    "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+    "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+    "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+    "CalibratedPvgRefinementParadox.linear_pvg_stackelberg_eq_best_nash",
+    "CalibratedPvgRefinementParadox.stackelberg_blackwell_monotone",
+    "CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

@@ -1,0 +1,534 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsCalibratedNash",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → (Fin nC → ℝ) → (Fin nI → ℝ) → (Fin m → ℝ) → Prop",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (h : Fin nC → ℝ) (s : Fin nI → ℝ) (v : Fin m → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist h ∧\n    CalibratedPvgRefinementParadox.IsProbDist s ∧\n      CalibratedPvgRefinementParadox.IsCalibratedPosterior (CalibratedPvgRefinementParadox.mix P h)\n          (CalibratedPvgRefinementParadox.mix Q s) v ∧\n        (∀ (h' : Fin nC → ℝ),\n            CalibratedPvgRefinementParadox.IsProbDist h' →\n              ∑ j : Fin m, CalibratedPvgRefinementParadox.mix P h' j * v j ≤\n                ∑ j : Fin m, CalibratedPvgRefinementParadox.mix P h j * v j) ∧\n          ∀ (s' : Fin nI → ℝ),\n            CalibratedPvgRefinementParadox.IsProbDist s' →\n              ∑ j : Fin m, CalibratedPvgRefinementParadox.mix Q s' j * v j ≤\n                ∑ j : Fin m, CalibratedPvgRefinementParadox.mix Q s j * v j"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsCalibratedPosterior",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → Prop",
+      "value": "fun {m : ℕ} (p q v : Fin m → ℝ) =>\n  (∀ (j : Fin m), 0 ≤ v j ∧ v j ≤ 1) ∧ ∀ (j : Fin m), p j + q j > 0 → v j = p j / (p j + q j)"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsHelpfulBR",
+      "type": "{nV nC : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → ℝ) → (Fin nC → ℝ) → Prop",
+      "value": "fun {nV nC : ℕ} (A : Fin nV → Fin nC → ℝ) (σ : Fin nV → ℝ) (h : Fin nC → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist h ∧\n    ∀ (h' : Fin nC → ℝ),\n      CalibratedPvgRefinementParadox.IsProbDist h' →\n        CalibratedPvgRefinementParadox.linHelpfulPayoff A σ h' ≤ CalibratedPvgRefinementParadox.linHelpfulPayoff A σ h"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsLinearPvgNash",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → (Fin nV → ℝ) → (Fin nC → ℝ) → (Fin nI → ℝ) → Prop",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) (σ : Fin nV → ℝ) (h : Fin nC → ℝ)\n    (s : Fin nI → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist σ ∧\n    CalibratedPvgRefinementParadox.IsHelpfulBR A σ h ∧\n      CalibratedPvgRefinementParadox.IsSneakyBR B σ s ∧\n        ∀ (σ' : Fin nV → ℝ),\n          CalibratedPvgRefinementParadox.IsProbDist σ' →\n            CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ' h s ≤\n              CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ h s"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsProbDist",
+      "type": "{m : ℕ} → (Fin m → ℝ) → Prop",
+      "value": "fun {m : ℕ} (p : Fin m → ℝ) => (∀ (j : Fin m), 0 ≤ p j) ∧ ∑ j : Fin m, p j = 1"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsRandRule",
+      "type": "{m : ℕ} → (Fin m → ℝ) → Prop",
+      "value": "fun {m : ℕ} (v : Fin m → ℝ) => ∀ (j : Fin m), 0 ≤ v j ∧ v j ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsRandRuleHelpfulBR",
+      "type": "{m nC : ℕ} → (Fin nC → Fin m → ℝ) → (Fin m → ℝ) → (Fin nC → ℝ) → Prop",
+      "value": "fun {m nC : ℕ} (P : Fin nC → Fin m → ℝ) (v : Fin m → ℝ) (h : Fin nC → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist h ∧\n    ∀ (h' : Fin nC → ℝ),\n      CalibratedPvgRefinementParadox.IsProbDist h' →\n        ∑ j : Fin m, CalibratedPvgRefinementParadox.mix P h' j * v j ≤\n          ∑ j : Fin m, CalibratedPvgRefinementParadox.mix P h j * v j"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsRandRuleNash",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → ℝ → (Fin m → ℝ) → (Fin nC → ℝ) → (Fin nI → ℝ) → Prop",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (α : ℝ) (v : Fin m → ℝ) (h : Fin nC → ℝ)\n    (s : Fin nI → ℝ) =>\n  CalibratedPvgRefinementParadox.IsRandRule v ∧\n    CalibratedPvgRefinementParadox.IsRandRuleHelpfulBR P v h ∧\n      CalibratedPvgRefinementParadox.IsRandRuleSneakyBR Q v s ∧\n        ∀ (v' : Fin m → ℝ),\n          CalibratedPvgRefinementParadox.IsRandRule v' →\n            CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q α v' h s ≤\n              CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q α v h s"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsRandRuleSneakyBR",
+      "type": "{m nI : ℕ} → (Fin nI → Fin m → ℝ) → (Fin m → ℝ) → (Fin nI → ℝ) → Prop",
+      "value": "fun {m nI : ℕ} (Q : Fin nI → Fin m → ℝ) (v : Fin m → ℝ) (s : Fin nI → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist s ∧\n    ∀ (s' : Fin nI → ℝ),\n      CalibratedPvgRefinementParadox.IsProbDist s' →\n        ∑ j : Fin m, CalibratedPvgRefinementParadox.mix Q s' j * v j ≤\n          ∑ j : Fin m, CalibratedPvgRefinementParadox.mix Q s j * v j"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.IsSneakyBR",
+      "type": "{nV nI : ℕ} → (Fin nV → Fin nI → ℝ) → (Fin nV → ℝ) → (Fin nI → ℝ) → Prop",
+      "value": "fun {nV nI : ℕ} (B : Fin nV → Fin nI → ℝ) (σ : Fin nV → ℝ) (s : Fin nI → ℝ) =>\n  CalibratedPvgRefinementParadox.IsProbDist s ∧\n    ∀ (s' : Fin nI → ℝ),\n      CalibratedPvgRefinementParadox.IsProbDist s' →\n        CalibratedPvgRefinementParadox.linSneakyPayoff B σ s' ≤ CalibratedPvgRefinementParadox.linSneakyPayoff B σ s"
+    },
+    {
+      "equations": [
+        {
+          "name": "CalibratedPvgRefinementParadox.bayesAcc.eq_1",
+          "statement": "∀ {m : ℕ} (p q : Fin m → ℝ), CalibratedPvgRefinementParadox.bayesAcc p q = 1 / 2 * ∑ j : Fin m, max (p j) (q j)"
+        }
+      ],
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.bayesAcc",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (p q : Fin m → ℝ) => 1 / 2 * ∑ j : Fin m, max (p j) (q j)"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.bestNashVal",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (σ : Fin nV → ℝ) (h : Fin nC → ℝ) (s : Fin nI → ℝ),\n        CalibratedPvgRefinementParadox.IsLinearPvgNash A B α σ h s ∧\n          r = CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ h s}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.brierLoss",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (p q : Fin m → ℝ) => 1 / 2 * ∑ j : Fin m, if p j + q j = 0 then 0 else p j * q j / (p j + q j)"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.helpfulAcc",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (p q : Fin m → ℝ) => ∑ j : Fin m, if p j + q j = 0 then 0 else p j * (p j / (p j + q j))"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.linHelpfulPayoff",
+      "type": "{nV nC : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → ℝ) → (Fin nC → ℝ) → ℝ",
+      "value": "fun {nV nC : ℕ} (A : Fin nV → Fin nC → ℝ) (σ : Fin nV → ℝ) (h : Fin nC → ℝ) =>\n  ∑ v : Fin nV, ∑ c : Fin nC, σ v * A v c * h c"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.linSneakyPayoff",
+      "type": "{nV nI : ℕ} → (Fin nV → Fin nI → ℝ) → (Fin nV → ℝ) → (Fin nI → ℝ) → ℝ",
+      "value": "fun {nV nI : ℕ} (B : Fin nV → Fin nI → ℝ) (σ : Fin nV → ℝ) (s : Fin nI → ℝ) =>\n  ∑ v : Fin nV, ∑ i : Fin nI, σ v * B v i * s i"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.linVerifierPayoff",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → (Fin nV → ℝ) → (Fin nC → ℝ) → (Fin nI → ℝ) → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) (σ : Fin nV → ℝ) (h : Fin nC → ℝ)\n    (s : Fin nI → ℝ) =>\n  α * CalibratedPvgRefinementParadox.linHelpfulPayoff A σ h +\n    (1 - α) * (1 - CalibratedPvgRefinementParadox.linSneakyPayoff B σ s)"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.logLossNats",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (p q : Fin m → ℝ) =>\n  -(1 / 2) *\n    ∑ j : Fin m,\n      ((if p j = 0 then 0 else p j * Real.log (p j / (p j + q j))) +\n        if q j = 0 then 0 else q j * Real.log (q j / (p j + q j)))"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.minimaxPvgVal",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (c : Fin nC),\n        r =\n          sInf\n            {t : ℝ |\n              ∃ (s : Fin nI → ℝ),\n                CalibratedPvgRefinementParadox.IsProbDist s ∧\n                  t = sSup {u : ℝ | ∃ (v : Fin nV), u = α * A v c + (1 - α) * (1 - ∑ i : Fin nI, B v i * s i)}}}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.mix",
+      "type": "{n m : ℕ} → (Fin n → Fin m → ℝ) → (Fin n → ℝ) → Fin m → ℝ",
+      "value": "fun {n m : ℕ} (F : Fin n → Fin m → ℝ) (w : Fin n → ℝ) (j : Fin m) => ∑ i : Fin n, w i * F i j"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.pureDist",
+      "type": "{n : ℕ} → Fin n → Fin n → ℝ",
+      "value": "fun {n : ℕ} (i j : Fin n) => if j = i then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.pushforward",
+      "type": "{m k : ℕ} → (Fin m → Fin k) → (Fin m → ℝ) → Fin k → ℝ",
+      "value": "fun {m k : ℕ} (π : Fin m → Fin k) (p : Fin m → ℝ) (b : Fin k) => ∑ j : Fin m with π j = b, p j"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.randRuleBestNashVal",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → ℝ → ℝ",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (v : Fin m → ℝ) (h : Fin nC → ℝ) (s : Fin nI → ℝ),\n        CalibratedPvgRefinementParadox.IsRandRuleNash P Q α v h s ∧\n          r = CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q α v h s}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.randRuleStackelbergPayoff",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → ℝ → (Fin m → ℝ) → ℝ",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (α : ℝ) (v : Fin m → ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (h : Fin nC → ℝ) (s : Fin nI → ℝ),\n        CalibratedPvgRefinementParadox.IsRandRuleHelpfulBR P v h ∧\n          CalibratedPvgRefinementParadox.IsRandRuleSneakyBR Q v s ∧\n            r = CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q α v h s}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.randRuleStackelbergVal",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → ℝ → ℝ",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (v : Fin m → ℝ),\n        CalibratedPvgRefinementParadox.IsRandRule v ∧\n          r = CalibratedPvgRefinementParadox.randRuleStackelbergPayoff P Q α v}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.randRuleVerifierPayoff",
+      "type": "{m nC nI : ℕ} → (Fin nC → Fin m → ℝ) → (Fin nI → Fin m → ℝ) → ℝ → (Fin m → ℝ) → (Fin nC → ℝ) → (Fin nI → ℝ) → ℝ",
+      "value": "fun {m nC nI : ℕ} (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ) (α : ℝ) (v : Fin m → ℝ) (h : Fin nC → ℝ)\n    (s : Fin nI → ℝ) =>\n  α * ∑ j : Fin m, CalibratedPvgRefinementParadox.mix P h j * v j +\n    (1 - α) * (1 - ∑ j : Fin m, CalibratedPvgRefinementParadox.mix Q s j * v j)"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.sneakyAcc",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (p q : Fin m → ℝ) => ∑ j : Fin m, if p j + q j = 0 then 0 else q j * (p j / (p j + q j))"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.stackelbergOptPayoff",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → (Fin nV → ℝ) → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) (σ : Fin nV → ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (h : Fin nC → ℝ) (s : Fin nI → ℝ),\n        CalibratedPvgRefinementParadox.IsHelpfulBR A σ h ∧\n          CalibratedPvgRefinementParadox.IsSneakyBR B σ s ∧\n            r = CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ h s}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.stackelbergOptVal",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (σ : Fin nV → ℝ),\n        CalibratedPvgRefinementParadox.IsProbDist σ ∧ r = CalibratedPvgRefinementParadox.stackelbergOptPayoff A B α σ}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.stackelbergPessPayoff",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → (Fin nV → ℝ) → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) (σ : Fin nV → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (h : Fin nC → ℝ) (s : Fin nI → ℝ),\n        CalibratedPvgRefinementParadox.IsHelpfulBR A σ h ∧\n          CalibratedPvgRefinementParadox.IsSneakyBR B σ s ∧\n            r = CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ h s}"
+    },
+    {
+      "kind": "def",
+      "name": "CalibratedPvgRefinementParadox.stackelbergPessVal",
+      "type": "{nV nC nI : ℕ} → (Fin nV → Fin nC → ℝ) → (Fin nV → Fin nI → ℝ) → ℝ → ℝ",
+      "value": "fun {nV nC nI : ℕ} (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (σ : Fin nV → ℝ),\n        CalibratedPvgRefinementParadox.IsProbDist σ ∧ r = CalibratedPvgRefinementParadox.stackelbergPessPayoff A B α σ}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CalibratedPvgRefinementParadox.IsCalibratedPosterior",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.bayesAcc",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.bestNashVal",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.brierLoss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.calibrated_metric_identities",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.helpfulAcc",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.helpful_minimal_paradox",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.logLossNats",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.logLossNats",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.minimaxPvgVal",
+      "details": [
+        "InfSet.sInf",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.randRuleBestNashVal",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.randRuleStackelbergPayoff",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.randRuleStackelbergVal",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.sneakyAcc",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.sneaky_minimal_paradox",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergOptPayoff",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergOptVal",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergPessPayoff",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergPessVal",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CalibratedPvgRefinementParadox.calibrated_metric_identities",
+      "statement": "∀ {m : ℕ} (p q : Fin m → ℝ), CalibratedPvgRefinementParadox.IsProbDist p → CalibratedPvgRefinementParadox.IsProbDist q → CalibratedPvgRefinementParadox.brierLoss p q = 1 / 2 * CalibratedPvgRefinementParadox.sneakyAcc p q ∧ CalibratedPvgRefinementParadox.helpfulAcc p q + CalibratedPvgRefinementParadox.sneakyAcc p q = 1",
+      "statement_sha256": "968ffa1d5c59ff33d39daaa658d76e6caba5d96cd74cc7c4cb6bbbd013b02b14"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "statement": "∀ {m k : ℕ} (π : Fin m → Fin k) (p p' q v : Fin m → ℝ), CalibratedPvgRefinementParadox.IsProbDist p → CalibratedPvgRefinementParadox.IsProbDist p' → CalibratedPvgRefinementParadox.IsProbDist q → CalibratedPvgRefinementParadox.IsCalibratedPosterior p q v → ∑ j : Fin m, p j * v j ≤ ∑ j : Fin m, p' j * v j → CalibratedPvgRefinementParadox.bayesAcc p q - CalibratedPvgRefinementParadox.bayesAcc p' q ≤ (√2 - 1) / 4 ∧ CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) - CalibratedPvgRefinementParadox.bayesAcc p' q ≤ (√2 - 1) / 4",
+      "statement_sha256": "a3dc377cb3eebe3cfe5a480dfff7e974c5db4f8c705df6e5cb58361eadfa88b1"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (π : Fin 4 → Fin 3) (P : Fin 2 → Fin 4 → ℝ) (Q : Fin 1 → Fin 4 → ℝ), (∀ (c : Fin 2), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash (fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c)) (fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i)) (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash (fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c)) (fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i)) h s v → h = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 4 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) v_f) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 4 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → h = CalibratedPvgRefinementParadox.pureDist 1) ∧ CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π (P 0)) (CalibratedPvgRefinementParadox.pushforward π (Q 0)) - CalibratedPvgRefinementParadox.bayesAcc (P 1) (Q 0) > (√2 - 1) / 4 - ε",
+      "statement_sha256": "ca06c72bcf9b0ecd963127fc08c053175e86e888bca98afd66860c4b5f1bf575"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "statement": "∀ (π : Fin 3 → Fin 2) (p p' q v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsProbDist p → CalibratedPvgRefinementParadox.IsProbDist p' → CalibratedPvgRefinementParadox.IsProbDist q → CalibratedPvgRefinementParadox.IsCalibratedPosterior p q v → ∑ j : Fin 3, p j * v j ≤ ∑ j : Fin 3, p' j * v j → CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) - CalibratedPvgRefinementParadox.bayesAcc p' q ≤ (5 * √5 - 11) / 2",
+      "statement_sha256": "29e3a987e7d89d7c61c0225add8ef12a308b653d97d422e88e936b8dbfbf6818"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∃ (π : Fin 3 → Fin 2) (P : Fin 2 → Fin 3 → ℝ) (Q : Fin 1 → Fin 3 → ℝ), (∀ (c : Fin 2), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash (fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c)) (fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i)) (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash (fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c)) (fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i)) h s v → h = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) v_f) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → h = CalibratedPvgRefinementParadox.pureDist 1) ∧ CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π (P 0)) (CalibratedPvgRefinementParadox.pushforward π (Q 0)) - CalibratedPvgRefinementParadox.bayesAcc (P 1) (Q 0) > (5 * √5 - 11) / 2 - ε",
+      "statement_sha256": "2d0f8b43770e8ddbf943f7072911e72031eb4865de21b324a90d07a2a832c91b"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.fixed_laws_refinement_monotone",
+      "statement": "∀ {m k : ℕ} (π : Fin m → Fin k) (p q : Fin m → ℝ), CalibratedPvgRefinementParadox.IsProbDist p → CalibratedPvgRefinementParadox.IsProbDist q → CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) ≤ CalibratedPvgRefinementParadox.bayesAcc p q ∧ CalibratedPvgRefinementParadox.brierLoss p q ≤ CalibratedPvgRefinementParadox.brierLoss (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) ∧ CalibratedPvgRefinementParadox.logLossNats p q ≤ CalibratedPvgRefinementParadox.logLossNats (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) ∧ CalibratedPvgRefinementParadox.helpfulAcc (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q) ≤ CalibratedPvgRefinementParadox.helpfulAcc p q ∧ CalibratedPvgRefinementParadox.sneakyAcc p q ≤ CalibratedPvgRefinementParadox.sneakyAcc (CalibratedPvgRefinementParadox.pushforward π p) (CalibratedPvgRefinementParadox.pushforward π q)",
+      "statement_sha256": "169114e22f9fb311efa112b5a51a0330ba9fc70fe3ad2e2733b22794c332c99c"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "statement": "have π := ![0, 1, 1];\nhave P := ![![105 / 1000, 894 / 1000, 1 / 1000], ![156 / 1000, 732 / 1000, 112 / 1000], ![227 / 1000, 550 / 1000, 223 / 1000], ![334 / 1000, 340 / 1000, 326 / 1000]];\nhave Q := ![![66 / 100, 34 / 100, 0]];\nhave Pc := fun (c : Fin 4) => CalibratedPvgRefinementParadox.pushforward π (P c);\nhave Qc := fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n(∀ (c : Fin 4), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 4 → ℝ) (s : Fin 1 → ℝ) (v : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc h s v → h = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 3) (CalibratedPvgRefinementParadox.pureDist 0) v_f) ∧ (∀ (h : Fin 4 → ℝ) (s : Fin 1 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → h = CalibratedPvgRefinementParadox.pureDist 3) ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) = 311 / 400 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 3) (Q 0) = 663 / 1000 ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) - CalibratedPvgRefinementParadox.bayesAcc (P 3) (Q 0) = 229 / 2000 ∧ (√2 - 1) / 4 < CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) - CalibratedPvgRefinementParadox.bayesAcc (P 3) (Q 0) ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) = 1415 / 8398 ∧ CalibratedPvgRefinementParadox.brierLoss (P 3) (Q 0) = 19471 / 99400 ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.brierLoss (P 3) (Q 0) ∧ CalibratedPvgRefinementParadox.logLossNats (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.logLossNats (P 3) (Q 0) ∧ CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) = 2784 / 4199 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 3) (Q 0) = 30229 / 49700 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 3) (Q 0) < CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) = 1415 / 4199 ∧ CalibratedPvgRefinementParadox.sneakyAcc (P 3) (Q 0) = 19471 / 49700 ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.sneakyAcc (P 3) (Q 0)",
+      "statement_sha256": "6d6ab4ef0f5bfd6e5f6bdf1235ee99395be50162da634ac069b98a0b6d4e4296"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.helpful_minimal_paradox",
+      "statement": "have π := ![0, 1, 1];\nhave P := ![![0, 49 / 50, 1 / 50], ![1 / 8, 1 / 3, 13 / 24]];\nhave Q := ![![2 / 3, 1 / 3, 0]];\nhave Pc := fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c);\nhave Qc := fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n(∀ (c : Fin 2), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc h s v → h = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) v_f) ∧ (∀ (h : Fin 2 → ℝ) (s : Fin 1 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → h = CalibratedPvgRefinementParadox.pureDist 1) ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) = 5 / 6 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 1) (Q 0) = 37 / 48 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 1) (Q 0) < CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) = 1 / 8 ∧ CalibratedPvgRefinementParadox.brierLoss (P 1) (Q 0) = 31 / 228 ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.brierLoss (P 1) (Q 0) ∧ CalibratedPvgRefinementParadox.logLossNats (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.logLossNats (P 1) (Q 0) ∧ CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) = 3 / 4 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 1) (Q 0) = 83 / 114 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 1) (Q 0) < CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) = 1 / 4 ∧ CalibratedPvgRefinementParadox.sneakyAcc (P 1) (Q 0) = 31 / 114 ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.sneakyAcc (P 1) (Q 0)",
+      "statement_sha256": "bf95ca21e0747192cd1450d115503c9d562bc631f3a2eae0180aa3c9957eeebd"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.linear_pvg_stackelberg_eq_best_nash",
+      "statement": "∀ {nV nC nI : ℕ}, 0 < nV → 0 < nC → 0 < nI → ∀ (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ) (α : ℝ), 0 ≤ α → α ≤ 1 → CalibratedPvgRefinementParadox.stackelbergOptVal A B α = CalibratedPvgRefinementParadox.stackelbergPessVal A B α ∧ CalibratedPvgRefinementParadox.stackelbergOptVal A B α = CalibratedPvgRefinementParadox.bestNashVal A B α ∧ CalibratedPvgRefinementParadox.stackelbergOptVal A B α = CalibratedPvgRefinementParadox.minimaxPvgVal A B α ∧ ∃ (σ : Fin nV → ℝ) (c : Fin nC) (s : Fin nI → ℝ), CalibratedPvgRefinementParadox.IsLinearPvgNash A B α σ (CalibratedPvgRefinementParadox.pureDist c) s ∧ CalibratedPvgRefinementParadox.linVerifierPayoff A B α σ (CalibratedPvgRefinementParadox.pureDist c) s = CalibratedPvgRefinementParadox.stackelbergOptVal A B α",
+      "statement_sha256": "d5da671e53d37834e4f93e7a2cc8eed5fc17c8511247734921a3acfcef7da9ac"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.single_helpful_binary_coarse_monotone",
+      "statement": "∀ {m nI : ℕ} (π : Fin m → Fin 2) (P : Fin 1 → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ),\n  (∀ (c : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (P c)) →\n    (∀ (i : Fin nI), CalibratedPvgRefinementParadox.IsProbDist (Q i)) →\n      ∀ (h_c : Fin 1 → ℝ) (s_c : Fin nI → ℝ) (v_c : Fin 2 → ℝ) (h_f : Fin 1 → ℝ) (s_f : Fin nI → ℝ) (v_f : Fin m → ℝ),\n        CalibratedPvgRefinementParadox.IsCalibratedNash (fun (c : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (P c)) (fun (i : Fin nI) => CalibratedPvgRefinementParadox.pushforward π (Q i)) h_c s_c v_c →\n          CalibratedPvgRefinementParadox.IsCalibratedNash P Q h_f s_f v_f →\n            have p_c := CalibratedPvgRefinementParadox.mix (fun (c : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (P c)) h_c;\n            have q_c := CalibratedPvgRefinementParadox.mix (fun (i : Fin nI) => CalibratedPvgRefinementParadox.pushforward π (Q i)) s_c;\n            have p_f := CalibratedPvgRefinementParadox.mix P h_f;\n            have q_f := CalibratedPvgRefinementParadox.mix Q s_f;\n            CalibratedPvgRefinementParadox.bayesAcc p_c q_c ≤ CalibratedPvgRefinementParadox.bayesAcc p_f q_f ∧ CalibratedPvgRefinementParadox.brierLoss p_f q_f ≤ CalibratedPvgRefinementParadox.brierLoss p_c q_c ∧ CalibratedPvgRefinementParadox.logLossNats p_f q_f ≤ CalibratedPvgRefinementParadox.logLossNats p_c q_c ∧ CalibratedPvgRefinementParadox.helpfulAcc p_c q_c ≤ CalibratedPvgRefinementParadox.helpfulAcc p_f q_f ∧ CalibratedPvgRefinementParadox.sneakyAcc p_f q_f ≤ CalibratedPvgRefinementParadox.sneakyAcc p_c q_c",
+      "statement_sha256": "e6e47a3479f709f5d2baed3381050757b6df6f425063049adbdbe6153960783c"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.sneaky_minimal_paradox",
+      "statement": "have π := ![0, 1, 2, 2];\nhave P := ![![10 / 20, 1 / 20, 8 / 20, 1 / 20]];\nhave Q := ![![1 / 20, 6 / 20, 7 / 20, 6 / 20], ![2 / 20, 8 / 20, 8 / 20, 2 / 20]];\nhave Pc := fun (c : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (P c);\nhave Qc := fun (i : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n(∀ (c : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 2), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 1 → ℝ) (s : Fin 2 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc h s v → s = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 4 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 1) v_f) ∧ (∀ (h : Fin 1 → ℝ) (s : Fin 2 → ℝ) (v : Fin 4 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → s = CalibratedPvgRefinementParadox.pureDist 1) ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) = 29 / 40 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 0) (Q 1) = 7 / 10 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 0) (Q 1) < CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) = 1091 / 6160 ∧ CalibratedPvgRefinementParadox.brierLoss (P 0) (Q 1) = 13 / 72 ∧ CalibratedPvgRefinementParadox.brierLoss (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.brierLoss (P 0) (Q 1) ∧ CalibratedPvgRefinementParadox.logLossNats (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.logLossNats (P 0) (Q 1) ∧ CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) = 1989 / 3080 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 0) (Q 1) = 23 / 36 ∧ CalibratedPvgRefinementParadox.helpfulAcc (P 0) (Q 1) < CalibratedPvgRefinementParadox.helpfulAcc (Pc 0) (Qc 0) ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) = 1091 / 3080 ∧ CalibratedPvgRefinementParadox.sneakyAcc (P 0) (Q 1) = 13 / 36 ∧ CalibratedPvgRefinementParadox.sneakyAcc (Pc 0) (Qc 0) < CalibratedPvgRefinementParadox.sneakyAcc (P 0) (Q 1)",
+      "statement_sha256": "9844192c8ba78cb9e8c8d8b6db7e037ff2bcbf1f4300fa1952816beaf497cb7e"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.stackelberg_blackwell_monotone",
+      "statement": "∀ {m k nC nI : ℕ},\n  0 < nC →\n    0 < nI →\n      ∀ (π : Fin m → Fin k) (P : Fin nC → Fin m → ℝ) (Q : Fin nI → Fin m → ℝ),\n        (∀ (c : Fin nC), CalibratedPvgRefinementParadox.IsProbDist (P c)) →\n          (∀ (i : Fin nI), CalibratedPvgRefinementParadox.IsProbDist (Q i)) →\n            ∀ (α : ℝ),\n              0 ≤ α →\n                α ≤ 1 →\n                  have Pc := fun (c : Fin nC) => CalibratedPvgRefinementParadox.pushforward π (P c);\n                  have Qc := fun (i : Fin nI) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n                  CalibratedPvgRefinementParadox.randRuleStackelbergVal Pc Qc α = CalibratedPvgRefinementParadox.randRuleBestNashVal Pc Qc α ∧ CalibratedPvgRefinementParadox.randRuleStackelbergVal P Q α = CalibratedPvgRefinementParadox.randRuleBestNashVal P Q α ∧ CalibratedPvgRefinementParadox.randRuleStackelbergVal Pc Qc α ≤ CalibratedPvgRefinementParadox.randRuleStackelbergVal P Q α",
+      "statement_sha256": "51e56d687c31a5f1696dc2a2794d03ca6931a71dad45f1ae7812037002225646"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "statement": "have π := ![0, 1, 1];\nhave P := ![![110 / 1000, 885 / 1000, 5 / 1000], ![210 / 1000, 575 / 1000, 215 / 1000], ![320 / 1000, 350 / 1000, 330 / 1000]];\nhave Q := ![![65000 / 100000, 34999 / 100000, 1 / 100000]];\nhave Pc := fun (c : Fin 3) => CalibratedPvgRefinementParadox.pushforward π (P c);\nhave Qc := fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n(∀ (c : Fin 3), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ (∃ (v_c : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) v_c) ∧ (∀ (h : Fin 3 → ℝ) (s : Fin 1 → ℝ) (v : Fin 2 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash Pc Qc h s v → h = CalibratedPvgRefinementParadox.pureDist 0) ∧ (∃ (v_f : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q (CalibratedPvgRefinementParadox.pureDist 2) (CalibratedPvgRefinementParadox.pureDist 0) v_f) ∧ (∀ (h : Fin 3 → ℝ) (s : Fin 1 → ℝ) (v : Fin 3 → ℝ), CalibratedPvgRefinementParadox.IsCalibratedNash P Q h s v → h = CalibratedPvgRefinementParadox.pureDist 2) ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) = 77 / 100 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 2) (Q 0) = 133 / 200 ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) - CalibratedPvgRefinementParadox.bayesAcc (P 2) (Q 0) = 21 / 200 ∧ (√2 - 1) / 4 < CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) - CalibratedPvgRefinementParadox.bayesAcc (P 2) (Q 0)",
+      "statement_sha256": "ecf3454690af511150e3fde17aec5c37cb16ca4dd36ff882f90b8d4be8ecc7c6"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone",
+      "statement": "have π := ![0, 1, 1];\nhave P := ![![0, 6 / 10, 4 / 10], ![3 / 10, 2 / 10, 5 / 10]];\nhave Q := ![![4 / 10, 3 / 10, 3 / 10]];\nhave Pc := fun (c : Fin 2) => CalibratedPvgRefinementParadox.pushforward π (P c);\nhave Qc := fun (i : Fin 1) => CalibratedPvgRefinementParadox.pushforward π (Q i);\n(∀ (c : Fin 2), CalibratedPvgRefinementParadox.IsProbDist (P c)) ∧ (∀ (i : Fin 1), CalibratedPvgRefinementParadox.IsProbDist (Q i)) ∧ CalibratedPvgRefinementParadox.IsRandRuleNash Pc Qc (1 / 2) ![0, 1] (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) ∧ (∀ (v h : Fin 2 → ℝ) (s : Fin 1 → ℝ), CalibratedPvgRefinementParadox.IsRandRuleNash Pc Qc (1 / 2) v h s → h = CalibratedPvgRefinementParadox.pureDist 0 ∧ v = ![0, 1]) ∧ CalibratedPvgRefinementParadox.IsRandRuleNash P Q (1 / 2) ![0, 0, 1] (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) ∧ CalibratedPvgRefinementParadox.randRuleVerifierPayoff Pc Qc (1 / 2) ![0, 1] (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0) = 7 / 10 ∧ CalibratedPvgRefinementParadox.bayesAcc (Pc 0) (Qc 0) = 7 / 10 ∧ CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q (1 / 2) ![0, 0, 1] (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) = 6 / 10 ∧ CalibratedPvgRefinementParadox.bayesAcc (P 1) (Q 0) = 6 / 10 ∧ CalibratedPvgRefinementParadox.randRuleVerifierPayoff P Q (1 / 2) ![0, 0, 1] (CalibratedPvgRefinementParadox.pureDist 1) (CalibratedPvgRefinementParadox.pureDist 0) < CalibratedPvgRefinementParadox.randRuleVerifierPayoff Pc Qc (1 / 2) ![0, 1] (CalibratedPvgRefinementParadox.pureDist 0) (CalibratedPvgRefinementParadox.pureDist 0)",
+      "statement_sha256": "31c6c1bf6319312b85d96c7637c7156da3e5a1bd4381049864b5d70465b8eba7"
+    },
+    {
+      "name": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "statement": "∀ {m : ℕ} (π : Fin m → Fin 1) (p q p' q' : Fin m → ℝ), CalibratedPvgRefinementParadox.IsProbDist p → CalibratedPvgRefinementParadox.IsProbDist q → CalibratedPvgRefinementParadox.IsProbDist p' → CalibratedPvgRefinementParadox.IsProbDist q' → CalibratedPvgRefinementParadox.bayesAcc (CalibratedPvgRefinementParadox.pushforward π p') (CalibratedPvgRefinementParadox.pushforward π q') = 1 / 2 ∧ 1 / 2 ≤ CalibratedPvgRefinementParadox.bayesAcc p q ∧ CalibratedPvgRefinementParadox.brierLoss (CalibratedPvgRefinementParadox.pushforward π p') (CalibratedPvgRefinementParadox.pushforward π q') = 1 / 4 ∧ CalibratedPvgRefinementParadox.brierLoss p q ≤ 1 / 4 ∧ CalibratedPvgRefinementParadox.logLossNats (CalibratedPvgRefinementParadox.pushforward π p') (CalibratedPvgRefinementParadox.pushforward π q') = Real.log 2 ∧ CalibratedPvgRefinementParadox.logLossNats p q ≤ Real.log 2 ∧ CalibratedPvgRefinementParadox.helpfulAcc (CalibratedPvgRefinementParadox.pushforward π p') (CalibratedPvgRefinementParadox.pushforward π q') = 1 / 2 ∧ 1 / 2 ≤ CalibratedPvgRefinementParadox.helpfulAcc p q ∧ CalibratedPvgRefinementParadox.sneakyAcc (CalibratedPvgRefinementParadox.pushforward π p') (CalibratedPvgRefinementParadox.pushforward π q') = 1 / 2 ∧ CalibratedPvgRefinementParadox.sneakyAcc p q ≤ 1 / 2",
+      "statement_sha256": "dc8ebcfb7d3fe888b4fc5c5bd9911b235d285f0a26b6160ecd23604ee2d665b8"
+    }
+  ]
+}

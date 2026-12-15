@@ -1,0 +1,55 @@
+'CalibratedPvgRefinementParadox.calibrated_metric_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.fixed_laws_refinement_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.single_helpful_binary_coarse_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.helpful_minimal_paradox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.sneaky_minimal_paradox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.four_action_cascade_five_metrics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.linear_pvg_stackelberg_eq_best_nash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.stackelberg_blackwell_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CalibratedPvgRefinementParadox.brierLoss_eq_sum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.helpfulAcc_eq_sum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.isProbDist_fin1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.isProbDist_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.isProbDist_pureDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.isProbDist_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.logLossNats_eq_sum_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.mix_pureDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.pushforward_merge_last_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.pushforward_merge_last_fin4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.pushforward_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.ratio_antitone_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.ratio_mono_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.sneakyAcc_eq_sum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.sum_fiber_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibratedPvgRefinementParadox.sum_pushforward_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

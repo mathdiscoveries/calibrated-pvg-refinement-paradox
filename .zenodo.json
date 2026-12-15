@@ -1,0 +1,111 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games",
+  "description": "In prover-verifier games with finite alphabets, finitely many message distributions, equal priors, deterministic coarsenings, a calibrated verifier reporting v_j=p_j/(p_j+q_j) (free where p_j=q_j=0) and provers maximizing expected report against a fixed verifier, refinement can worsen oversight via equilibrium reselection. With one Helpful law and a binary coarse signal, every calibrated equilibrium is refinement-monotone. Otherwise unique equilibria can worsen five oversight metrics, accuracy falling from 5/6 to 37/48. If Helpful earns at least as high an expected report under its new law against the fine posterior calibrated to its old law, holding Sneaky's law fixed, accuracy drops at most (sqrt(2)-1)/4, or ((sqrt(5)-1)/2)^5 for ternary-to-binary merges, both sharp. Cascades reach 21/200 and 229/2000. With nonempty finite action sets and prior in [0,1], commitment value equals the best Nash value in aligned linear games with independent follower payoffs, and is refinement-monotone for prior-weighted accuracy over unrestricted randomized acceptance rules. There, at prior 1/2, a selected Nash equilibrium lowers accuracy from 7/10 to 3/5. Lean 4: 12/12 main results, 15/17 tracked. Companion page and archive: https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "prover-verifier games",
+    "calibration",
+    "Blackwell experiment comparison",
+    "Stackelberg equilibrium",
+    "Nash equilibrium"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2108.12099",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2407.13692",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/aoms/1177729032",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01448847",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s001820300142",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1401.0001",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0901.0356",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.geb.2009.08.007",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.3982/TE1808",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1506.06980",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2001.09387",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2002.06673",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2005.08377",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.52202/079017-2951",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25069274",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2602.23248",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Generated and checked by AI systems directed by the author. Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements in pure-kernel Lean 4; two elementary lemmas have written proofs outside Lean. No human mathematician has yet refereed the proof."
+}

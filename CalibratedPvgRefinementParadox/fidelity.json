@@ -1,0 +1,1245 @@
+{
+  "schema_version": 2,
+  "target": "CalibratedPvgRefinementParadox",
+  "sources_sha256": "0e9b1177af0fe96b8ae1b481a2ae00d5cb83da7a7703155cc9a6c0f687dbe2f7",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 31,
+    "specification_definitions": 0,
+    "compared_theorems": 15,
+    "supporting": 16,
+    "note": "The 31 reports cover 15 compared theorems and 16 supporting theorems. The 31 public definitions are reviewed separately and contribute zero theorem reports. C1 through C3 are supporting claims within the compared set."
+  },
+  "domain_model_checks": [
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsCalibratedNash",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / C. Anil et al. (2021), Learning to give checkable answers with prover-verifier games, arXiv:2108.12099 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Both simplex players maximize raw expected reports at the same fixed v. Messagewise Bayes on the mixture is the verifier best response for quadratic loss at equal priors. This adapts the PVG roles to independent law choices."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsCalibratedPosterior",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Bayes with equal priors gives p/(p+q) at every positive-mass message. All coordinates lie in [0,1], even on common nulls where deviations may matter. This is stronger than calibration by prediction bins."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsHelpfulBR",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The candidate h must be feasible and match or beat every mixed alternative against fixed σ. A pure maximizing column suffices for existence when nC is positive."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsLinearPvgNash",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The σ simplex, two follower best responses and every unilateral σ′ comparison impose exactly three simultaneous incentives. Followers remain fixed during verifier deviations."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsProbDist",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Nonnegative real weights with unit sum give the closed mixed-strategy simplex. Each entry is at most one. Fin 0 admits no such law."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsRandRule",
+      "discipline": "econ-finance",
+      "canonical_reference": "D. Blackwell (1953), Equivalent Comparisons of Experiments, Ann. Math. Statist. 24, 265-272, doi:10.1214/aoms/1177729032 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Each observed message has its own acceptance probability. The cube is the space of binary randomized tests. There is no simplex constraint across messages."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsRandRuleHelpfulBR",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "For a fixed rule the entire Helpful simplex is tested against the candidate expected acceptance under P. Maximization is linear in h."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsRandRuleNash",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Both followers best respond, the rule lies in the cube and every feasible rule deviation is compared holding mixtures fixed. The coefficient αp−(1−α)q yields the Bayes threshold with arbitrary ties."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsRandRuleSneakyBR",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Every feasible Sneaky deviation is tested at the same rule under Q. Sneaky maximizes false acceptance even when its class has zero prior weight."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.IsSneakyBR",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The s simplex and all s′ deviations use the B payoff with the maximizing sign. No condition on h is needed."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.bayesAcc",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Equal priors give joint masses p/2 and q/2 at a message. Picking the larger yields half the sum of maxima, with ties immaterial."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.bestNashVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The image contains exactly verifier payoffs at simultaneous mixed equilibria. Its supremum selects the verifier's best equilibrium, with attainment supplied in C13."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.brierLoss",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "One binary squared error has conditional optimum η(1−η). Weighting by (p+q)/2 gives pq/[2(p+q)] at equal priors. The two-coordinate sum would double it."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.helpfulAcc",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The conditional probability of acceptance under Helpful is p·η with equal-prior posterior η as the acceptance probability. This differs from threshold accuracy."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.linHelpfulPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The independent mixed extension sums σ[v] A[v,c] h[c] over verifier and Helpful actions. No Sneaky action enters."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.linSneakyPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The independent mixed extension sums σᵥ Bᵥᵢ sᵢ over verifier and Sneaky actions. Sneaky maximizes this quantity."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.linVerifierPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The specified aligned utility weights Helpful by α and one minus Sneaky by 1−α. Arbitrary real matrices give utility, with an accuracy interpretation only for acceptance payoffs."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.logLossNats",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Each class contributes its own negative mass times the natural log of its posterior, with equal priors and a separate zero-mass convention. The result is conditional entropy in nats."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.minimaxPvgVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. von Neumann (1928), Zur Theorie der Gesellschaftsspiele, Math. Ann. 100, 295-320, doi:10.1007/BF01448847",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "For fixed pure Helpful c the inner game minimizes over mixed s the maximum pure verifier payoff. Linearity makes a pure maximizing row sufficient at fixed s. The outer maximum over c is specific to the aligned model."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.mix",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "At each message the sum weights row i by its own action probability. Unit row sums and a simplex weight vector imply unit output mass by exchanging finite sums."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.pureDist",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The equality test places unit mass exactly at the selected index. Requiring an index rules out an empty action space."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.pushforward",
+      "discipline": "econ-finance",
+      "canonical_reference": "D. Blackwell (1953), Equivalent Comparisons of Experiments, Ann. Math. Statist. 24, 265-272, doi:10.1214/aoms/1177729032",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The fiber sum applies the stochastic matrix K(j,b) = 1[π(j)=b]. This is deterministic garbling, allows empty fibers and preserves mass. General stochastic kernels are outside this map type."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.randRuleBestNashVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Nash (1951), Non-Cooperative Games, Ann. Math. 54, 286-295, doi:10.2307/1969529 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum is over verifier payoffs of complete simultaneous equilibrium triples. A mixed distribution over deterministic tests has exactly its marginal rule's payoffs against every pair."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.randRuleStackelbergPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008 / M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "For fixed v the verifier takes the supremum over all pairs of follower best responses. Every such pair has the same two conditional acceptance rates."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.randRuleStackelbergVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008 / D. Blackwell (1953), Equivalent Comparisons of Experiments, Ann. Math. Statist. 24, 265-272, doi:10.1214/aoms/1177729032",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The verifier optimizes over the full rule cube before responses. Pulling a coarse rule back by π preserves all row scores, including tied responses."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.randRuleVerifierPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "For normalized rows this is α times the true positive rate plus 1−α times the true negative rate, with the latter weight applied to the whole rejection probability."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.sneakyAcc",
+      "discipline": "econ-finance",
+      "canonical_reference": "M. D. Reid and R. C. Williamson (2011), Information, Divergence and Risk for Binary Experiments, JMLR 12, 731-817, arXiv:0901.0356 / J. H. Kirchner et al. (2024), Prover-verifier games improve legibility of LLM outputs, arXiv:2407.13692",
+      "restrictions": [
+        "finite"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "The conditional probability of deception is q·η for the same equal-prior report. A larger value favors Sneaky. Correct rejection would be its complement."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.stackelbergOptPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008 / C. Anil et al. (2021), Learning to give checkable answers with prover-verifier games, arXiv:2108.12099",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "At a fixed commitment the supremum uses the entire product of the two best-response sets. This is favorable tie breaking. The outer problem enforces feasibility of σ."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.stackelbergOptVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The leader maximizes the favorable response payoff over all mixed σ. No simultaneous best-response condition is imposed on the leader."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.stackelbergPessPayoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008 / C. Anil et al. (2021), Learning to give checkable answers with prover-verifier games, arXiv:2108.12099",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum over precisely the same product gives adverse tie breaking. The aligned utility depends only on the two achieved maxima, so all ties have equal value."
+    },
+    {
+      "decl": "CalibratedPvgRefinementParadox.stackelbergPessVal",
+      "discipline": "econ-finance",
+      "canonical_reference": "B. von Stengel and S. Zamir (2010), Leadership games with convex strategy sets, Games Econ. Behav. 69, 446-457, doi:10.1016/j.geb.2009.11.008",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The outer operation still maximizes over the verifier simplex. Only the inner choice of follower response minimizes."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "lean_theorem": "CalibratedPvgRefinementParadox.calibrated_metric_identities",
+      "is_main": false,
+      "informal_statement": "For any probability distributions `p, q : Fin m -> R`, the binary Brier loss equals half of calibrated Sneaky acceptance (`brierLoss p q = (1/2) * sneakyAcc p q`) and calibrated Helpful and Sneaky acceptance sum to `1` (`helpfulAcc p q + sneakyAcc p q = 1`).",
+      "lean_statement_sha256": "968ffa1d5c59ff33d39daaa658d76e6caba5d96cd74cc7c4cb6bbbd013b02b14",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.calibrated_metric_identities_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C2",
+      "lean_theorem": "CalibratedPvgRefinementParadox.fixed_laws_refinement_monotone",
+      "is_main": false,
+      "informal_statement": "Under fixed probability distributions `(p, q)` on `Fin m`, any Blackwell coarsening `pi : Fin m -> Fin k` satisfies `bayesAcc (pushforward pi p) (pushforward pi q) <= bayesAcc p q`, `brierLoss p q <= brierLoss (pushforward pi p) (pushforward pi q)`, `logLossNats p q <= logLossNats (pushforward pi p) (pushforward pi q)`, `helpfulAcc (pushforward pi p) (pushforward pi q) <= helpfulAcc p q`, and `sneakyAcc p q <= sneakyAcc (pushforward pi p) (pushforward pi q)`.",
+      "lean_statement_sha256": "169114e22f9fb311efa112b5a51a0330ba9fc70fe3ad2e2733b22794c332c99c",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.fixed_laws_refinement_monotone_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C3",
+      "lean_theorem": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "is_main": false,
+      "informal_statement": "When the coarse alphabet has size `k = 1`, every coarse distribution pair `(pushforward pi p', pushforward pi q')` has exact metrics `(1/2, 1/4, log 2, 1/2, 1/2)`, and every fine distribution pair `(p, q)` performs at least as well on all five metrics.",
+      "lean_statement_sha256": "dc8ebcfb7d3fe888b4fc5c5bd9911b235d285f0a26b6160ecd23604ee2d665b8",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.trivial_coarse_refinement_monotone_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C4",
+      "lean_theorem": "CalibratedPvgRefinementParadox.single_helpful_binary_coarse_monotone",
+      "is_main": true,
+      "informal_statement": "When Helpful has a single strategy (`nC = 1`) and the coarse alphabet is binary (`k = 2`), for arbitrary Sneaky strategy count `nI` and any coarse and fine calibrated Nash equilibria, Blackwell refinement never worsens any of the five metrics (`bayesAcc`, `brierLoss`, `logLossNats`, `helpfulAcc`, `sneakyAcc`).",
+      "lean_statement_sha256": "e6e47a3479f709f5d2baed3381050757b6df6f425063049adbdbe6153960783c",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.single_helpful_binary_coarse_monotone_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C5",
+      "lean_theorem": "CalibratedPvgRefinementParadox.helpful_minimal_paradox",
+      "is_main": true,
+      "informal_statement": "There is an explicit rational calibrated PVG with `nC = 2`, `nI = 1`, and refinement `m: 2 -> 3` (`pi = ![0, 1, 1]`, `P = ![![0, 49/50, 1/50], ![1/8, 1/3, 13/24]]`, `Q = ![![2/3, 1/3, 0]]`) having unique mixed calibrated Nash Helpful strategy `pureDist 0` coarsely and `pureDist 1` finely, strictly worsening all five metrics upon refinement (`bayesAcc: 5/6 -> 37/48`, `brierLoss: 1/8 -> 31/228`, strict increase in `logLossNats`, `helpfulAcc: 3/4 -> 83/114`, `sneakyAcc: 1/4 -> 31/114`).",
+      "lean_statement_sha256": "bf95ca21e0747192cd1450d115503c9d562bc631f3a2eae0180aa3c9957eeebd",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C6",
+      "lean_theorem": "CalibratedPvgRefinementParadox.sneaky_minimal_paradox",
+      "is_main": true,
+      "informal_statement": "There is an explicit full-support rational calibrated PVG with `nC = 1`, `nI = 2`, and refinement `m: 3 -> 4` (`pi = ![0, 1, 2, 2]`, `P = ![![10/20, 1/20, 8/20, 1/20]]`, `Q = ![![1/20, 6/20, 7/20, 6/20], ![2/20, 8/20, 8/20, 2/20]]`) having unique mixed calibrated Nash Sneaky strategy `pureDist 0` coarsely and `pureDist 1` finely, strictly worsening all five metrics upon refinement (`bayesAcc: 29/40 -> 7/10`, `brierLoss: 1091/6160 -> 13/72`, strict increase in `logLossNats`, `helpfulAcc: 1989/3080 -> 23/36`, `sneakyAcc: 1091/3080 -> 13/36`).",
+      "lean_statement_sha256": "9844192c8ba78cb9e8c8d8b6db7e037ff2bcbf1f4300fa1952816beaf497cb7e",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C7",
+      "lean_theorem": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "is_main": true,
+      "informal_statement": "For any alphabet sizes `m, k`, coarsening `pi : Fin m -> Fin k`, distributions `p, p', q` on `Fin m`, and calibrated posterior `v` for `(p, q)` such that `p'` weakly improves Helpful acceptance over `p` (`sum_j p j * v j <= sum_j p' j * v j`), both `bayesAcc p q - bayesAcc p' q` and `bayesAcc (pushforward pi p) (pushforward pi q) - bayesAcc p' q` are at most `(sqrt 2 - 1) / 4`.",
+      "lean_statement_sha256": "a3dc377cb3eebe3cfe5a480dfff7e974c5db4f8c705df6e5cb58361eadfa88b1",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.direct_switch_accuracy_drop_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C8",
+      "lean_theorem": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "is_main": true,
+      "informal_statement": "For every `epsilon > 0`, there exists a calibrated PVG with `nC = 2`, `nI = 1`, and refinement `pi : Fin 4 -> Fin 3` having unique coarse calibrated Nash Helpful strategy `pureDist 0` and unique fine calibrated Nash Helpful strategy `pureDist 1`, whose accuracy drop `bayesAcc (pushforward pi (P 0)) (pushforward pi (Q 0)) - bayesAcc (P 1) (Q 0)` exceeds `(sqrt 2 - 1) / 4 - epsilon`.",
+      "lean_statement_sha256": "ca06c72bcf9b0ecd963127fc08c053175e86e888bca98afd66860c4b5f1bf575",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.direct_switch_three_to_four_tight_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C9",
+      "lean_theorem": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "is_main": true,
+      "informal_statement": "For any binary-to-ternary coarsening `pi : Fin 3 -> Fin 2`, distributions `p, p', q` on `Fin 3`, and calibrated posterior `v` for `(p, q)` with `sum_j p j * v j <= sum_j p' j * v j`, the coarse-to-fine accuracy drop satisfies `bayesAcc (pushforward pi p) (pushforward pi q) - bayesAcc p' q <= (5 * sqrt 5 - 11) / 2` (`phi^{-5}`).",
+      "lean_statement_sha256": "29e3a987e7d89d7c61c0225add8ef12a308b653d97d422e88e936b8dbfbf6818",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.direct_switch_two_to_three_le_phi_neg_five_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C10",
+      "lean_theorem": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "is_main": true,
+      "informal_statement": "For every `epsilon > 0`, there exists a calibrated PVG with `nC = 2`, `nI = 1`, and refinement `pi : Fin 3 -> Fin 2` having unique coarse calibrated Nash Helpful strategy `pureDist 0` and unique fine calibrated Nash Helpful strategy `pureDist 1`, whose accuracy drop `bayesAcc (pushforward pi (P 0)) (pushforward pi (Q 0)) - bayesAcc (P 1) (Q 0)` exceeds `(5 * sqrt 5 - 11) / 2 - epsilon`.",
+      "lean_statement_sha256": "2d0f8b43770e8ddbf943f7072911e72031eb4865de21b324a90d07a2a832c91b",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.direct_switch_two_to_three_tight_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C11",
+      "lean_theorem": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "is_main": true,
+      "informal_statement": "There is an explicit full-support calibrated PVG with `nC = 3`, `nI = 1`, and refinement `m: 2 -> 3` (`pi = ![0, 1, 1]`) having unique coarse calibrated Nash Helpful strategy `pureDist 0` and unique fine calibrated Nash Helpful strategy `pureDist 2`, whose accuracy drop equals `21/200` (`77/100 -> 133/200`), strictly exceeding `(sqrt 2 - 1) / 4`.",
+      "lean_statement_sha256": "ecf3454690af511150e3fde17aec5c37cb16ca4dd36ff882f90b8d4be8ecc7c6",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C12",
+      "lean_theorem": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "is_main": true,
+      "informal_statement": "There is an explicit calibrated PVG with `nC = 4`, `nI = 1`, and refinement `m: 2 -> 3` (`pi = ![0, 1, 1]`) having unique coarse calibrated Nash Helpful strategy `pureDist 0` and unique fine calibrated Nash Helpful strategy `pureDist 3`, whose accuracy drop equals `229/2000` (`311/400 -> 663/1000`, strictly exceeding `(sqrt 2 - 1) / 4`) while strictly worsening all five oversight metrics (`brierLoss: 1415/8398 -> 19471/99400`, strict increase in `logLossNats`, `helpfulAcc: 2784/4199 -> 30229/49700`, `sneakyAcc: 1415/4199 -> 19471/49700`).",
+      "lean_statement_sha256": "6d6ab4ef0f5bfd6e5f6bdf1235ee99395be50162da634ac069b98a0b6d4e4296",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C13",
+      "lean_theorem": "CalibratedPvgRefinementParadox.linear_pvg_stackelberg_eq_best_nash",
+      "is_main": true,
+      "informal_statement": "For every finite aligned linear PVG `(A, B, alpha)` with `nV, nC, nI > 0` and `alpha in [0, 1]`, the optimistic Stackelberg value, pessimistic Stackelberg value, best mixed Nash value, and explicit minimax value `minimaxPvgVal A B alpha` are all equal, and there exists an attaining mixed Nash equilibrium `(sigma, pureDist c, s)` with a pure Helpful strategy.",
+      "lean_statement_sha256": "d5da671e53d37834e4f93e7a2cc8eed5fc17c8511247734921a3acfcef7da9ac",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.linear_pvg_stackelberg_eq_best_nash_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C14",
+      "lean_theorem": "CalibratedPvgRefinementParadox.stackelberg_blackwell_monotone",
+      "is_main": true,
+      "informal_statement": "For every randomized acceptance-rule PVG `(P, Q, alpha)` with `nC, nI > 0`, `alpha in [0, 1]`, and coarsening `pi : Fin m -> Fin k`, the Verifier-leading Stackelberg value equals the Best Mixed Nash value at both resolutions, and Blackwell refinement never decreases optimal verifier accuracy (`randRuleStackelbergVal Pc Qc alpha <= randRuleStackelbergVal P Q alpha`).",
+      "lean_statement_sha256": "51e56d687c31a5f1696dc2a2794d03ca6931a71dad45f1ae7812037002225646",
+      "nonvacuous_witness": "CalibratedPvgRefinementParadox.Sanity.stackelberg_blackwell_monotone_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C15",
+      "lean_theorem": "CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone",
+      "is_main": true,
+      "informal_statement": "Under arbitrary Nash equilibrium selection at `alpha = 1/2`, some fine Nash equilibrium under 0-1 Bayes threshold verification has strictly lower accuracy than the unique coarse Nash equilibrium: for `pi = ![0, 1, 1]`, `P = ![![0, 6/10, 4/10], ![3/10, 2/10, 5/10]]`, `Q = ![![4/10, 3/10, 3/10]]`, the coarse game has unique randomized-rule Nash `(![0, 1], pureDist 0, pureDist 0)` with accuracy `7/10`, while the fine game admits a Nash equilibrium `(![0, 0, 1], pureDist 1, pureDist 0)` with strictly lower accuracy `6/10 < 7/10`.",
+      "lean_statement_sha256": "31c6c1bf6319312b85d96c7637c7156da3e5a1bd4381049864b5d70465b8eba7",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "file": "Challenge.lean",
+      "line": 47,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.IsCalibratedPosterior",
+      "snippet": "(∀ j, 0 ≤ v j ∧ v j ≤ 1) ∧ ∀ j, p j + q j > 0 → v j = p j / (p j + q j)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The posterior equation requires p+q > 0. On common nulls only the interval bound remains."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.bayesAcc",
+      "snippet": "(1 / 2 : ℝ) * ∑ j, max (p j) (q j)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The prior factor is the real quotient 1/2 with positive denominator."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 155,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.bestNashVal",
+      "snippet": "sSup { r : ℝ | ∃ σ h s, IsLinearPvgNash A B α σ h s ∧",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "C13 gives an attaining equilibrium. Independently, a nonempty finite game has a mixed equilibrium and its payoffs are bounded by finite pure extrema."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 70,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.brierLoss",
+      "snippet": "(1 / 2 : ℝ) * ∑ j, if p j + q j = 0 then 0 else (p j * q j) / (p j + q j)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The constant divisor is 2. The pq/(p+q) branch excludes zero total, and the zero branch gives the correct null contribution."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 228,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.calibrated_metric_identities",
+      "snippet": "brierLoss p q = (1 / 2 : ℝ) * sneakyAcc p q ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "This real half is the positive-prior normalization for one-coordinate squared loss."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 350,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "snippet": "bayesAcc p q - bayesAcc p' q ≤ (Real.sqrt 2 - 1) / 4 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both bounds divide the real radical difference by 4, which is positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 350,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "snippet": "bayesAcc p q - bayesAcc p' q ≤ (Real.sqrt 2 - 1) / 4 ∧",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both appearances use radicand 2 > 0, so the positive real square root is intended."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 350,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_accuracy_drop_le",
+      "snippet": "bayesAcc p q - bayesAcc p' q ≤ (Real.sqrt 2 - 1) / 4 ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both Bayes differences and √2−1 are real differences. Negative changes are preserved."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 367,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "snippet": "(Real.sqrt 2 - 1) / 4 - ε",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The sharpness target divides by positive real 4 before subtracting the tolerance."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 367,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "snippet": "(Real.sqrt 2 - 1) / 4 - ε",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The radicand 2 is positive, and √2 is the real principal root."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 366,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_three_to_four_tight",
+      "snippet": "bayesAcc (pushforward π (P 0)) (pushforward π (Q 0)) - bayesAcc (P 1) (Q 0) >",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Pooled and fine accuracies, the radical expression and ε all lie in ℝ. Neither difference is truncated."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 378,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "snippet": "(5 * Real.sqrt 5 - 11) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The entire numerator 5√5−11 has positive real divisor 2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 378,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "snippet": "(5 * Real.sqrt 5 - 11) / 2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The argument of the real root is 5 > 0. Also 125 > 121 ensures the resulting numerator is positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 377,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_le_phi_neg_five",
+      "snippet": "bayesAcc (pushforward π p) (pushforward π q) - bayesAcc p' q ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The accuracy difference and 5√5−11 use real subtraction throughout."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 394,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "snippet": "(5 * Real.sqrt 5 - 11) / 2 - ε",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The only quotient in the target uses positive real divisor 2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 394,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "snippet": "(5 * Real.sqrt 5 - 11) / 2 - ε",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The real square root takes the positive argument 5, independent of ε."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 393,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.direct_switch_two_to_three_tight",
+      "snippet": "bayesAcc (pushforward π (P 0)) (pushforward π (Q 0)) - bayesAcc (P 1) (Q 0) >",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both accuracies, the radical target and ε are real. A negative lower threshold for large ε remains negative."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 424,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "snippet": "![![105 / 1000, 894 / 1000, 1 / 1000],",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The rows use positive 1000 and 100. Metric and comparison denominators 400, 1000, 2000, 4, 8398, 99400, 4199 and 49700 are positive real numerals."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 440,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "snippet": "(Real.sqrt 2 - 1) / 4 < bayesAcc (Pc 0) (Qc 0) - bayesAcc (P 3) (Q 0) ∧",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The comparison uses √2 with positive radicand. Squaring 1+4(229/2000) gives more than 2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 439,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.four_action_cascade_five_metrics",
+      "snippet": "bayesAcc (Pc 0) (Qc 0) - bayesAcc (P 3) (Q 0) = 229 / 2000 ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The two real accuracies subtract to 229/2000 exactly. The radical numerator also uses ℝ."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.helpfulAcc",
+      "snippet": "∑ j, if p j + q j = 0 then 0 else p j * (p j / (p j + q j))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Only the nonzero-total branch divides. At a null message p is zero and its expected contribution vanishes."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 290,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.helpful_minimal_paradox",
+      "snippet": "let P : Fin 2 → Fin 3 → ℝ := ![![0, 49 / 50, 1 / 50], ![1 / 8, 1 / 3, 13 / 24]]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Row divisors 50, 8, 3 and 24 and metric divisors 6, 48, 8, 228, 4 and 114 are all positive in ℝ."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 104,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.linVerifierPayoff",
+      "snippet": "α * linHelpfulPayoff A σ h + (1 - α) * (1 - linSneakyPayoff B σ s)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both α and the B expectation are real. The affine complement can be negative for arbitrary B, as intended."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 76,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.logLossNats",
+      "snippet": "-(1 / 2 : ℝ) * ∑ j,",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The outer 2 is positive. Each active term has positive own mass and nonnegative other mass, hence positive total."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 77,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.logLossNats",
+      "snippet": "((if p j = 0 then 0 else p j * Real.log (p j / (p j + q j))) +",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Each log has argument in (0,1] on its active branch for laws. Separate zero-mass branches implement the entropy limit."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 162,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.minimaxPvgVal",
+      "snippet": "sSup { r : ℝ | ∃ c : Fin nC,",
+      "details": [
+        "sSup",
+        "sInf",
+        "InfSet.sInf",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "All three levels are inhabited in C13. Finite nonempty c and v sets flank a compact nonempty s simplex. The finite maximum of affine functions is continuous and bounded there, so the middle sInf is genuine too."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 165,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.minimaxPvgVal",
+      "snippet": "u = α * A v c + (1 - α) * (1 - ∑ i, B v i * s i) } } }",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The prior and the B expectation are real. The inner expression takes an affine complement without clipping."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 218,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.randRuleBestNashVal",
+      "snippet": "sSup { r : ℝ | ∃ v h s, IsRandRuleNash P Q α v h s ∧",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "At either C14 resolution the finite game on deterministic tests has a mixed Nash equilibrium. Its marginal rule preserves every deviation payoff. The resulting nonempty equilibrium payoff set lies in [0,1]."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 205,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.randRuleStackelbergPayoff",
+      "snippet": "sSup { r : ℝ | ∃ h s, IsRandRuleHelpfulBR P v h ∧ IsRandRuleSneakyBR Q v s ∧",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both nonempty row sets admit maximizing rows. All best pairs induce the same two rates and thus a single real payoff for the fixed rule."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 212,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.randRuleStackelbergVal",
+      "snippet": "sSup { r : ℝ | ∃ v, IsRandRule v ∧ r = randRuleStackelbergPayoff P Q α v }",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The zero rule is feasible. Normalized rows and the prior bounds put every feasible response payoff in [0,1], and finite row maxima vary continuously on the compact cube."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 176,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.randRuleVerifierPayoff",
+      "snippet": "α * (∑ j, mix P h j * v j) + (1 - α) * (1 - ∑ j, mix Q s j * v j)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both complements are real. The second is the rejection probability because the mixed Q law has unit mass."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 88,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.sneakyAcc",
+      "snippet": "∑ j, if p j + q j = 0 then 0 else q j * (p j / (p j + q j))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Off the zero branch the mass sum is nonzero. At a common null q vanishes, so no acceptance contribution is lost."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 318,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.sneaky_minimal_paradox",
+      "snippet": "let P : Fin 1 → Fin 4 → ℝ := ![![10 / 20, 1 / 20, 8 / 20, 1 / 20]]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The input denominator 20 and output denominators 40, 10, 6160, 72, 3080 and 36 are positive reals."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergOptPayoff",
+      "snippet": "sSup { r : ℝ | ∃ h s, IsHelpfulBR A σ h ∧ IsSneakyBR B σ s ∧",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "For each commitment two finite nonempty column sets admit maximizers. Every pair of maximizing mixtures yields the same finite verifier payoff."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 145,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergOptVal",
+      "snippet": "sSup { r : ℝ | ∃ σ, IsProbDist σ ∧ r = stackelbergOptPayoff A B α σ }",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The nonempty verifier simplex is compact. The optimistic payoff combines two finite maxima of linear functions, hence is bounded and continuous."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergPessPayoff",
+      "snippet": "sInf { r : ℝ | ∃ h s, IsHelpfulBR A σ h ∧ IsSneakyBR B σ s ∧",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both follower maxima exist for every commitment. The verifier payoff is constant over their response pairs, so the infimum is attained."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 150,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.stackelbergPessVal",
+      "snippet": "sSup { r : ℝ | ∃ σ, IsProbDist σ ∧ r = stackelbergPessPayoff A B α σ }",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The verifier has at least one pure strategy. The adverse payoff equals the same bounded continuous function of σ as the favorable payoff."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 401,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "snippet": "![![110 / 1000, 885 / 1000, 5 / 1000],",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "All row divisors 1000 and 100000 and comparison divisors 100, 200 and 4 are positive reals."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 416,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "snippet": "(Real.sqrt 2 - 1) / 4 < bayesAcc (Pc 0) (Qc 0) - bayesAcc (P 2) (Q 0)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The positive radicand is 2. Squaring 1+4(21/200) gives more than 2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 415,
+      "kind": "nat_truncating_sub",
+      "declaration": "CalibratedPvgRefinementParadox.three_action_cascade_beats_universal_bound",
+      "snippet": "bayesAcc (Pc 0) (Qc 0) - bayesAcc (P 2) (Q 0) = 21 / 200 ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both sides of the drop comparison are real, and 77/100 − 133/200 = 21/200 without truncation."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 486,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.threshold_arbitrary_nash_nonmonotone",
+      "snippet": "let P : Fin 2 → Fin 3 → ℝ := ![![0, 6 / 10, 4 / 10], ![3 / 10, 2 / 10, 5 / 10]]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The rows and accuracies divide by positive 10 and the prior divides by positive 2. The vectors and payoffs are real."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 251,
+      "kind": "division_operator",
+      "declaration": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "snippet": "bayesAcc (pushforward π p') (pushforward π q') = 1 / 2 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The baseline constants use only positive real divisors 2 and 4."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 255,
+      "kind": "junk_value_api",
+      "declaration": "CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone",
+      "snippet": "logLossNats (pushforward π p') (pushforward π q') = Real.log 2 ∧",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The fixed entropy baseline uses the natural log of 2 > 0, avoiding any zero or signed input."
+    }
+  ]
+}

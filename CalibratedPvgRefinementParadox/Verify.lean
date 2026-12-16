@@ -10,8 +10,8 @@ public import CalibratedPvgRefinementParadox
 /-!
 # Axiom Verification (`CalibratedPvgRefinementParadox.Verify`)
 
-Audits all public theorems in `CalibratedPvgRefinementParadox` (the fifteen theorems
-compared in `comparator.json` plus all sixteen public helper lemmas) via `#print axioms`.
+Audits the 31 explicitly listed declarations in `CalibratedPvgRefinementParadox` (15 compared
+theorems in `comparator.json` plus 16 helper lemmas; defs and `Sanity` not queried) via `#print axioms`.
 -/
 
 -- Fifteen compared main theorems

@@ -12,8 +12,8 @@ Companion write-up and archive: <https://mathdiscoveries.org/results/calibrated-
 - `Solution.lean`: Re-exports `CalibratedPvgRefinementParadox` without introducing additional axioms or `sorry`.
 - `comparator.json`: Lists all 15 compared theorems (12 main + 3 supporting) under permitted axioms `propext`, `Classical.choice`, and `Quot.sound` (`0 sorry` outside `Challenge.lean`, `0 native_decide`).
 - `CalibratedPvgRefinementParadox/Sanity.lean`: Affirmative and negative definition checks across all 31 definitions plus 10 hypothesis-satisfiability witnesses covering all 10 binder-bearing compared theorems.
-- `CalibratedPvgRefinementParadox/Verify.lean` and `CalibratedPvgRefinementParadox/axioms.out`: `#print axioms` reports for all 31 public theorems (15 compared + 16 supporting).
-- `CalibratedPvgRefinementParadox/receipt.json` and `CalibratedPvgRefinementParadox/fidelity.json`: Kernel verification receipt and disjoint-family statement-fidelity assessment (`15 of 15` claims exact, `0` blocking reds).
+- `CalibratedPvgRefinementParadox/Verify.lean` and `CalibratedPvgRefinementParadox/axioms.out`: `#print axioms` reports for the 31 explicitly listed declarations (15 compared theorems and 16 supporting lemmas; definitions and `Sanity.lean` checks are not individually queried via `#print axioms`).
+- `CalibratedPvgRefinementParadox/receipt.json` and `CalibratedPvgRefinementParadox/fidelity.json`: Kernel verification receipt and automated statement-fidelity assessment (`15 of 15` claims exact, `0` blocking findings).
 
 ## Build and Comparator Replay
 
@@ -36,10 +36,10 @@ Related literature cited in the companion preprint or logged in the literature s
 - M. Braverman and S. Garg, *The role of randomness and noise in strategic classification*, FORC (2020), `arXiv:2005.08377`.
 - T. Handina and E. Mazumdar, *Understanding model selection for learning in strategic environments*, NeurIPS 37 (2024), `doi:10.52202/079017-2951`.
 - M. Hardt, N. Megiddo, C. Papadimitriou, and M. Wootters, *Strategic classification*, ITCS (2016), `arXiv:1506.06980`.
+- Y. Kim and J. Lee, *Mitigating legibility tax with decoupled prover-verifier games* (2026), `arXiv:2602.23248`.
 - J. H. Kirchner, Y. Chen, H. Edwards, J. Leike, N. McAleese, and Y. Burda, *Prover-verifier games improve legibility of LLM outputs* (2024), `arXiv:2407.13692`.
 - Y.-J. Lee, *Fault-tolerant scalable oversight: exact minimax thresholds, sycophancy phase transitions, and complexity boundaries in prover-verifier and debate games*, Zenodo (2026), `doi:10.5281/zenodo.25069274`.
 - E. Lehrer, D. Rosenberg, and E. Shmaya, *Signaling and mediation in games with common interests*, Games Econ. Behav. 68 (2010), 670-682, `doi:10.1016/j.geb.2009.08.007`.
-- *Mitigating legibility tax with decoupled prover-verifier games* (2026), `arXiv:2602.23248`.
 - J. Perdomo, T. Zrnic, C. Mendler-Dunner, and M. Hardt, *Performative prediction*, ICML (2020), `arXiv:2002.06673`.
 - M. D. Reid and R. C. Williamson, *Information, divergence and risk for binary experiments*, J. Mach. Learn. Res. 12 (2011), 731-817, `arXiv:0901.0356`.
 - J. von Neumann, *Zur Theorie der Gesellschaftsspiele*, Math. Ann. 100 (1928), 295-320, `doi:10.1007/bf01448847`.

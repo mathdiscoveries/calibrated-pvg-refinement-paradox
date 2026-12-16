@@ -3,26 +3,175 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
-      "path": "CalibratedPvgRefinementParadox/fidelity.json",
-      "source_sha256": "a6425c2269937f6467770fb570f906e314c4821c42bc55ccc46bf593ffcc4384",
-      "source_lines": 1338,
-      "reader_sha256": "9dd27d57e5695c38ae66667f1e1c669493263cf4b35c71aa6f6eb8c1733743e8",
-      "reader_lines": 1245,
+      "path": "CITATION.cff",
+      "source_sha256": "ab5560a3f27190d9a6b77ffebe8bbdc4a6687ea2bcf219486c9a34af291dcf29",
+      "source_lines": 11,
+      "reader_sha256": "dbad9c9e7e3b5ec378746d016a52289de1216d34c8b484b04aef12cf01cce86c",
+      "reader_lines": 12,
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CalibratedPvgRefinementParadox/Paradoxes.lean",
+      "source_sha256": "c5b6e65aa80772c8d48eaba12e65b3f1ac06f9f103d8ff8107d1ffb4e41a1168",
+      "source_lines": 1099,
+      "reader_sha256": "c5b6e65aa80772c8d48eaba12e65b3f1ac06f9f103d8ff8107d1ffb4e41a1168",
+      "reader_lines": 1099,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0531d6f8462b663bc080604a4a6eda13f49348d7bc5f54424eae49d6b5c08631",
+      "dossier_code_sha256": "6e06fbe1711f4d9172a5c9e75a26f6921a2f8e8f0eb7d0815145f13b3cf0f443",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "mod_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          710,
+          false,
+          "mod_doc"
+        ],
+        [
+          849,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CalibratedPvgRefinementParadox/SharpBounds.lean",
+      "source_sha256": "29207bcf2da6ab5a757391f21a5d3765e6fdf676e1e221b40e83a7eb39d31176",
+      "source_lines": 1522,
+      "reader_sha256": "29207bcf2da6ab5a757391f21a5d3765e6fdf676e1e221b40e83a7eb39d31176",
+      "reader_lines": 1522,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ec32e7fed256bc445088e3eca88104cd2875f6139a1ef9330b0b6e3218768ee4",
+      "dossier_code_sha256": "90a495bd769e10bd184a6a172bfc2b127c400458b69123d6fd82753e70ddebe8",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "mod_doc"
+        ],
+        [
+          1098,
+          false,
+          "decl_doc"
+        ],
+        [
+          1130,
+          false,
+          "mod_doc"
+        ],
+        [
+          1186,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CalibratedPvgRefinementParadox/Verify.lean",
+      "source_sha256": "a14ef880778ec062708356451b02016f9d85205ee9a7bf464400ca7241f5f692",
+      "source_lines": 50,
+      "reader_sha256": "a14ef880778ec062708356451b02016f9d85205ee9a7bf464400ca7241f5f692",
+      "reader_lines": 50,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1d8149d90f50bf83f1b26fc01d20f5cd4989b40f94ff28b1f08005682718f546",
+      "dossier_code_sha256": "2617c5cd640e4a9e95d04497e872b7021ed1a64d2a526362f253707da7b9bc2a",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CalibratedPvgRefinementParadox/fidelity.json",
+      "source_sha256": "a6425c2269937f6467770fb570f906e314c4821c42bc55ccc46bf593ffcc4384",
+      "source_lines": 1338,
+      "reader_sha256": "cbc55bc2edf56a29a76c0051696406e835311d7cb470ba000e9b866cce899588",
+      "reader_lines": 1246,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
       "path": "CalibratedPvgRefinementParadox/receipt.json",
-      "source_sha256": "e336e6828616e23a1afd6025d175543c5c52bae048ff9fc962e2059a3f67b34b",
-      "source_lines": 3212,
-      "reader_sha256": "7639abce9f618d49961b32fad117e574d69a8916af70b34e9e0a932f63982242",
+      "source_sha256": "0cba986cbd7eead47024a84cabde6b30203491d05264a22d33944a39d4e7c49f",
+      "source_lines": 3224,
+      "reader_sha256": "079e63c1c3092bde52379ebfa70cbe58e4949aeb4d7192399913465d694b0946",
       "reader_lines": 2819,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "a7c9a6fdf5867a5a15c679859556b10f76b94adb36c5543df9f5c4ff1a313445",
+      "source_sha256": "a0acb092c79f1852fc39e82b2017f69e6d2a22c548ce8664792d445308154cf0",
       "source_lines": 46,
-      "reader_sha256": "f0d2f8b723b6c73b4f3b9427db0f56ba57b0e47401afb9276d2e93c34e2edf0e",
+      "reader_sha256": "e37fa595bb2d7c3f80163f610acaaca670f930454ff1ad7bb660366955ac248d",
       "reader_lines": 48,
       "summary": "reader checksum note added"
     },
@@ -33,13 +182,6 @@
       "reader_sha256": "e56dbc4503674a724d37030458a014fc6d7728ad7a8b448117fb607c3048de4f",
       "reader_lines": 117,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "CITATION.cff",
-      "source_sha256": "ab5560a3f27190d9a6b77ffebe8bbdc4a6687ea2bcf219486c9a34af291dcf29",
-      "source_lines": 11,
-      "reader_sha256": "dbad9c9e7e3b5ec378746d016a52289de1216d34c8b484b04aef12cf01cce86c",
-      "reader_lines": 12
     }
   ]
 }

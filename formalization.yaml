@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games"
-  description: "In prover-verifier games with finite alphabets, finitely many message distributions, equal priors, deterministic coarsenings, a calibrated verifier reporting v_j=p_j/(p_j+q_j) (free where p_j=q_j=0) and provers maximizing expected report against a fixed verifier, refinement can worsen oversight via equilibrium reselection. With one Helpful law and a binary coarse signal, every calibrated equilibrium is refinement-monotone. Otherwise unique equilibria can worsen five oversight metrics, accuracy falling from 5/6 to 37/48. If Helpful earns at least as high an expected report under its new law against the fine posterior calibrated to its old law, holding Sneaky's law fixed, accuracy drops at most (sqrt(2)-1)/4, or ((sqrt(5)-1)/2)^5 for ternary-to-binary merges, both sharp. Cascades reach 21/200 and 229/2000. With nonempty finite action sets and prior in [0,1], commitment value equals the best Nash value in aligned linear games with independent follower payoffs, and is refinement-monotone for prior-weighted accuracy over unrestricted randomized acceptance rules. There, at prior 1/2, a selected Nash equilibrium lowers accuracy from 7/10 to 3/5. Lean 4: 12/12 main results, 15/17 tracked. Companion page and archive: https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox"
+  description: "In prover-verifier games with finite alphabets, finitely many message distributions, equal priors, deterministic coarsenings, a calibrated verifier reporting v_j=p_j/(p_j+q_j) (free where p_j=q_j=0) and provers maximizing expected report against a fixed verifier, refinement can worsen oversight via equilibrium reselection. With one Helpful law and a binary coarse signal, every calibrated equilibrium is refinement-monotone. Otherwise equilibria with unique prover strategies can worsen five oversight metrics, accuracy falling from 5/6 to 37/48. If Helpful earns at least as high an expected report under its new law against the fine posterior calibrated to its old law, holding Sneaky's law fixed, accuracy drops at most (sqrt(2)-1)/4, or ((sqrt(5)-1)/2)^5 for ternary-to-binary merges, both sharp. Cascades reach 21/200 and 229/2000. With nonempty finite action sets and prior in [0,1], commitment value equals the best Nash value in aligned linear games with independent follower payoffs, and is refinement-monotone for prior-weighted accuracy over unrestricted randomized acceptance rules. There, at prior 1/2, a selected Nash equilibrium lowers accuracy from 7/10 to 3/5. Lean 4: 12/12 main results, 15/17 tracked. Companion page and archive: https://mathdiscoveries.org/results/calibrated-pvg-refinement-paradox"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -172,7 +172,8 @@ sources:
     note: "Zenodo (2026). Related background on debate and prover-verifier games under blind spots."
   - title: "Mitigating legibility tax with decoupled prover-verifier games"
     authors:
-      - "Prior-Work Literature Entry"
+      - "Yegon Kim"
+      - "Juho Lee"
     id: "https://arxiv.org/abs/2602.23248"
     type: paper
     location: "https://arxiv.org/abs/2602.23248"
@@ -208,7 +209,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems operated by the author"
-  notes: "In addition to mechanical kernel checking via lake build, CalibratedPvgRefinementParadox/Verify.lean (31 declarations, zero sorry, zero native_decide, standard axioms only), and comparator, an automated statement-fidelity assessment recorded in CalibratedPvgRefinementParadox/fidelity.json examined all 31 public definitions, all 15 compared theorem statements in Challenge.lean, all 10 hypothesis-satisfiability witnesses in CalibratedPvgRefinementParadox/Sanity.lean, and semantic domain guards by mapping and comparing each formal declaration against the informal mathematical statements of the companion preprint (15 of 15 exact, 0 blocking findings). Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements; two elementary lemmas have written proofs outside Lean. No human mathematician has yet refereed the proof."
+  notes: "Mechanical kernel checking ran via lake build, CalibratedPvgRefinementParadox/Verify.lean (31 explicitly listed declarations via #print axioms: 15 compared theorems and 16 supporting lemmas; definitions and Sanity.lean checks are not individually queried; zero sorry outside Challenge.lean, zero native_decide, standard axioms only), and comparator. Separately, an automated statement-fidelity assessment recorded in CalibratedPvgRefinementParadox/fidelity.json examined the 31 specification definitions, the 15 compared theorem statements in Challenge.lean, the 10 hypothesis-satisfiability witnesses in CalibratedPvgRefinementParadox/Sanity.lean, and semantic domain guards by mapping and comparing each formal declaration against the informal mathematical statements of the companion preprint (15 of 15 exact, 0 blocking findings). Covers 12 of 12 main results, 12 of 12 abstract claims, and 15 of 17 tracked statements; two elementary lemmas have written proofs outside Lean. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CalibratedPvgRefinementParadox"
@@ -222,21 +223,21 @@ alignment:
     - name: "single_helpful_binary_coarse_monotone"
       informal: "Theorem 6 (Binary coarse signal with one Helpful law): Every calibrated equilibrium is refinement-monotone on all five metrics."
     - name: "helpful_minimal_paradox"
-      informal: "Theorem 9 (Minimal Helpful-driven refinement paradox): Unique equilibria worsen all five oversight metrics, with accuracy falling from 5/6 to 37/48."
+      informal: "Theorem 9 (Minimal Helpful-driven refinement paradox): Calibrated equilibria with unique Helpful strategy worsen all five oversight metrics, with accuracy falling from 5/6 to 37/48."
     - name: "sneaky_minimal_paradox"
-      informal: "Theorem 10 (Minimal Sneaky-driven refinement paradox): Unique equilibria worsen all five oversight metrics, with accuracy falling from 29/40 to 7/10."
+      informal: "Theorem 10 (Minimal Sneaky-driven refinement paradox): Calibrated equilibria with unique Sneaky strategy worsen all five oversight metrics, with accuracy falling from 29/40 to 7/10."
     - name: "direct_switch_accuracy_drop_le"
       informal: "Theorem 11 (Universal direct-switch bound): Direct Helpful switches with fixed Sneaky law lose at most (sqrt(2)-1)/4 accuracy."
     - name: "direct_switch_three_to_four_tight"
-      informal: "Theorem 12 (Sharpness of the universal bound): Unique calibrated equilibria approach accuracy drop (sqrt(2)-1)/4 arbitrarily closely."
+      informal: "Theorem 12 (Sharpness of the universal bound): Calibrated equilibria with unique Helpful strategy (single Sneaky action; verifier report free at common-null messages) approach accuracy drop (sqrt(2)-1)/4 arbitrarily closely."
     - name: "direct_switch_two_to_three_le_phi_neg_five"
       informal: "Theorem 13 (Ternary-to-binary golden-ratio bound): Direct Helpful switches across ternary-to-binary merges lose at most ((sqrt(5)-1)/2)^5 accuracy."
     - name: "direct_switch_two_to_three_tight"
-      informal: "Theorem 14 (Sharpness of the golden-ratio bound): Unique calibrated equilibria on ternary-to-binary merges approach accuracy drop ((sqrt(5)-1)/2)^5 arbitrarily closely."
+      informal: "Theorem 14 (Sharpness of the golden-ratio bound): Calibrated equilibria with unique Helpful strategy (single Sneaky action; verifier report free at common-null messages) on ternary-to-binary merges approach accuracy drop ((sqrt(5)-1)/2)^5 arbitrarily closely."
     - name: "three_action_cascade_beats_universal_bound"
-      informal: "Theorem 15 (Three-action cascade): Unique equilibria on a ternary-to-binary merge drop accuracy by 21/200 > (sqrt(2)-1)/4."
+      informal: "Theorem 15 (Three-action cascade): Calibrated equilibria with unique Helpful strategy on a ternary-to-binary merge drop accuracy by 21/200 > (sqrt(2)-1)/4."
     - name: "four_action_cascade_five_metrics"
-      informal: "Theorem 16 (Four-action cascade with five worse metrics): Unique equilibria worsen all five metrics with accuracy drop 229/2000 > (sqrt(2)-1)/4."
+      informal: "Theorem 16 (Four-action cascade with five worse metrics): Calibrated equilibria with unique Helpful strategy worsen all five metrics with accuracy drop 229/2000 > (sqrt(2)-1)/4."
     - name: "linear_pvg_stackelberg_eq_best_nash"
       informal: "Theorem 17 (Commitment value equals the best Nash value): Optimistic Stackelberg, pessimistic Stackelberg, best Nash, and minimax values coincide in aligned linear prover-verifier games."
     - name: "stackelberg_blackwell_monotone"

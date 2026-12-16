@@ -21,12 +21,12 @@ import Mathlib.Tactic.Tauto
 Proves:
 1. Universal arbitrary-alphabet direct-switch accuracy drop upper bound `(sqrt 2 - 1) / 4`
    (`direct_switch_accuracy_drop_le`).
-2. Exact sharpness of `(sqrt 2 - 1) / 4` at `m: 3 -> 4` via unique-equilibrium `(nC = 2, nI = 1)`
-   calibrated PVGs (`direct_switch_three_to_four_tight`).
+2. Exact sharpness of `(sqrt 2 - 1) / 4` at `m: 3 -> 4` via `(nC = 2, nI = 1)` calibrated PVGs
+   with unique equilibrium Helpful strategies (`direct_switch_three_to_four_tight`).
 3. Minimal binary-to-ternary (`m: 2 -> 3`) direct-switch accuracy drop upper bound
    `phi^{-5} = (5 * sqrt 5 - 11) / 2` (`direct_switch_two_to_three_le_phi_neg_five`).
-4. Exact sharpness of `(5 * sqrt 5 - 11) / 2` at `m: 2 -> 3` via unique-equilibrium
-   `(nC = 2, nI = 1)` calibrated PVGs (`direct_switch_two_to_three_tight`).
+4. Exact sharpness of `(5 * sqrt 5 - 11) / 2` at `m: 2 -> 3` via `(nC = 2, nI = 1)` calibrated
+   PVGs with unique equilibrium Helpful strategies (`direct_switch_two_to_three_tight`).
 -/
 
 @[expose] public section
@@ -362,8 +362,8 @@ private lemma three_to_four_fine_gain {e : ℝ} (he_pos : 0 < e) (he_le : e ≤ 
   linarith
 
 /-- Exact sharpness of `(Real.sqrt 2 - 1) / 4` on `m: 3 -> 4`: for every `ε > 0`, there is a
-`(nC = 2, nI = 1, m: 3 -> 4)` calibrated PVG with unique coarse Nash `0`, unique fine Nash `1`,
-and accuracy drop strictly exceeding `(Real.sqrt 2 - 1) / 4 - ε`. -/
+`(nC = 2, nI = 1, m: 3 -> 4)` calibrated PVG with unique equilibrium Helpful strategy `0` coarsely
+and `1` finely (verifier free at common-null messages), with drop `> (Real.sqrt 2 - 1) / 4 - ε`. -/
 theorem direct_switch_three_to_four_tight :
     ∀ ε : ℝ, 0 < ε →
       ∃ (π : Fin 4 → Fin 3) (P : Fin 2 → Fin 4 → ℝ) (Q : Fin 1 → Fin 4 → ℝ),
@@ -1247,9 +1247,9 @@ private lemma two_to_three_fine_gain {e : ℝ} (he_pos : 0 < e) (he_le : e ≤ 1
   linarith
 
 /-- Exact sharpness of `phi^{-5} = (5 * Real.sqrt 5 - 11) / 2` on `m: 2 -> 3`: for every
-`ε > 0`, there exists a `(nC = 2, nI = 1, m: 2 -> 3)` calibrated PVG with unique coarse
-Nash `0`, unique fine Nash `1`, and accuracy drop strictly exceeding
-`(5 * Real.sqrt 5 - 11) / 2 - ε`. -/
+`ε > 0`, there exists a `(nC = 2, nI = 1, m: 2 -> 3)` calibrated PVG with unique equilibrium
+Helpful strategy `0` coarsely and `1` finely (verifier free at common-null messages), and accuracy
+drop strictly exceeding `(5 * Real.sqrt 5 - 11) / 2 - ε`. -/
 theorem direct_switch_two_to_three_tight :
     ∀ ε : ℝ, 0 < ε →
       ∃ (π : Fin 3 → Fin 2) (P : Fin 2 → Fin 3 → ℝ) (Q : Fin 1 → Fin 3 → ℝ),

@@ -646,25 +646,25 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CalibratedPvgRefinementParadox/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "0e9b1177af0fe96b8ae1b481a2ae00d5cb83da7a7703155cc9a6c0f687dbe2f7",
+  "sources_sha256": "4bf6d625f61ea67cbcb86db6e1f6bbc7ad19d8a00c2d65601d7d05c3e90cc2b2",
   "per_file_sha256": {
     "CalibratedPvgRefinementParadox.lean": "5bb34fed5d34973241cdf576475b1b3cb688e49f1b5cc150a8258c6f647adbe5",
     "CalibratedPvgRefinementParadox/Commitment.lean": "cee5c15f00a88fe02a8ee84f8d8cd2fd9cb0cc3af51f3d490f226a4aa936b324",
     "CalibratedPvgRefinementParadox/Defs.lean": "21023d5a133dee0115e0f810f100888001d9cec442b44a96caa7d1e1c3092f75",
     "CalibratedPvgRefinementParadox/Monotonicity.lean": "33b98a58a7b97797e2295545b17240bd91816fa97eaa32bdd5cfae9f2f692e67",
-    "CalibratedPvgRefinementParadox/Paradoxes.lean": "0531d6f8462b663bc080604a4a6eda13f49348d7bc5f54424eae49d6b5c08631",
+    "CalibratedPvgRefinementParadox/Paradoxes.lean": "c5b6e65aa80772c8d48eaba12e65b3f1ac06f9f103d8ff8107d1ffb4e41a1168",
     "CalibratedPvgRefinementParadox/Sanity.lean": "789612c124b420eb42803e7318a1593fa6f8eddc475d6dee50d5dfd325f9e7a8",
-    "CalibratedPvgRefinementParadox/SharpBounds.lean": "ec32e7fed256bc445088e3eca88104cd2875f6139a1ef9330b0b6e3218768ee4",
-    "CalibratedPvgRefinementParadox/Verify.lean": "1d8149d90f50bf83f1b26fc01d20f5cd4989b40f94ff28b1f08005682718f546"
+    "CalibratedPvgRefinementParadox/SharpBounds.lean": "29207bcf2da6ab5a757391f21a5d3765e6fdf676e1e221b40e83a7eb39d31176",
+    "CalibratedPvgRefinementParadox/Verify.lean": "a14ef880778ec062708356451b02016f9d85205ee9a7bf464400ca7241f5f692"
   },
   "inputs_sha256": {
-    "CalibratedPvgRefinementParadox/Verify.lean": "1d8149d90f50bf83f1b26fc01d20f5cd4989b40f94ff28b1f08005682718f546",
+    "CalibratedPvgRefinementParadox/Verify.lean": "a14ef880778ec062708356451b02016f9d85205ee9a7bf464400ca7241f5f692",
     "CalibratedPvgRefinementParadox.lean": "5bb34fed5d34973241cdf576475b1b3cb688e49f1b5cc150a8258c6f647adbe5",
     "CalibratedPvgRefinementParadox/Commitment.lean": "cee5c15f00a88fe02a8ee84f8d8cd2fd9cb0cc3af51f3d490f226a4aa936b324",
     "CalibratedPvgRefinementParadox/Defs.lean": "21023d5a133dee0115e0f810f100888001d9cec442b44a96caa7d1e1c3092f75",
     "CalibratedPvgRefinementParadox/Monotonicity.lean": "33b98a58a7b97797e2295545b17240bd91816fa97eaa32bdd5cfae9f2f692e67",
-    "CalibratedPvgRefinementParadox/Paradoxes.lean": "0531d6f8462b663bc080604a4a6eda13f49348d7bc5f54424eae49d6b5c08631",
-    "CalibratedPvgRefinementParadox/SharpBounds.lean": "ec32e7fed256bc445088e3eca88104cd2875f6139a1ef9330b0b6e3218768ee4",
+    "CalibratedPvgRefinementParadox/Paradoxes.lean": "c5b6e65aa80772c8d48eaba12e65b3f1ac06f9f103d8ff8107d1ffb4e41a1168",
+    "CalibratedPvgRefinementParadox/SharpBounds.lean": "29207bcf2da6ab5a757391f21a5d3765e6fdf676e1e221b40e83a7eb39d31176",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "e56dbc4503674a724d37030458a014fc6d7728ad7a8b448117fb607c3048de4f"
   },

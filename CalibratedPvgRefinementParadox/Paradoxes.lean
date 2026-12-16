@@ -84,8 +84,8 @@ private lemma eq_zero_of_mul_pos_nonpos {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) 
 
 /-- Minimal Helpful-side calibrated refinement paradox `(nC = 2, nI = 1, m: 2 -> 3)`.
 With `P₀ = (0, 49/50, 1/50)`, `P₁ = (1/8, 1/3, 13/24)`, `q = (2/3, 1/3, 0)` and coarse merge
-`π = ![0, 1, 1]`, pure `0` is the unique mixed calibrated Nash equilibrium in the coarse game,
-pure `1` is the unique mixed calibrated Nash equilibrium in the fine game, and all five
+`π = ![0, 1, 1]`, pure `0` is the unique mixed calibrated Nash Helpful strategy in the coarse game,
+pure `1` is the unique mixed calibrated Nash Helpful strategy in the fine game, and all five
 oversight metrics strictly worsen upon refinement. -/
 theorem helpful_minimal_paradox :
     let π : Fin 3 → Fin 2 := ![0, 1, 1]
@@ -295,8 +295,8 @@ theorem helpful_minimal_paradox :
 /-- Minimal Sneaky-side calibrated refinement paradox `(nC = 1, nI = 2, m: 3 -> 4)`.
 With full-support distributions `20 p = (10, 1, 8, 1)`, `20 Q₀ = (1, 6, 7, 6)`,
 `20 Q₁ = (2, 8, 8, 2)` and coarse merge `π = ![0, 1, 2, 2]`, pure `Q₀` is the unique mixed
-calibrated Nash equilibrium in the coarse game, pure `Q₁` is the unique mixed calibrated Nash
-equilibrium in the fine game, and all five oversight metrics strictly worsen. -/
+calibrated Nash Sneaky strategy in the coarse game, pure `Q₁` is the unique mixed calibrated Nash
+Sneaky strategy in the fine game, and all five oversight metrics strictly worsen. -/
 theorem sneaky_minimal_paradox :
     let π : Fin 4 → Fin 3 := ![0, 1, 2, 2]
     let P : Fin 1 → Fin 4 → ℝ := ![![10 / 20, 1 / 20, 8 / 20, 1 / 20]]
@@ -541,8 +541,8 @@ theorem sneaky_minimal_paradox :
 
 /-! ### Theorem 3(a): 3-Helpful Full-Support Cascade Beating `(sqrt 2 - 1) / 4` -/
 
-/-- Explicit 3-Helpful full-support calibrated PVG on `m: 2 -> 3` with unique coarse Nash `0`
-and unique fine Nash `2` (across all mixed strategies in `Δ(Fin 3)`), achieving exact accuracy
+/-- Explicit 3-Helpful full-support calibrated PVG on `m: 2 -> 3` with unique equilibrium Helpful
+strategy `0` coarsely and `2` finely (over all mixed strategies in `Δ(Fin 3)`), with accuracy
 drop `21/200 = 0.105 > (Real.sqrt 2 - 1) / 4`. -/
 theorem three_action_cascade_beats_universal_bound :
     let π : Fin 3 → Fin 2 := ![0, 1, 1]
@@ -908,8 +908,8 @@ private lemma four_action_cascade_fine_uniq :
   · change h 2 = pureDist 3 2; simp [pureDist]; linarith only [hh2_zero]
   · change h 3 = pureDist 3 3; simp [pureDist]; linarith only [hsum, hh0_zero, hh1_zero, hh2_zero]
 
-/-- Explicit 4-Helpful calibrated PVG on `m: 2 -> 3` with unique coarse Nash `0` and unique
-fine Nash `3` (across all mixed strategies in `Δ(Fin 4)`), dropping Bayes accuracy by
+/-- Explicit 4-Helpful calibrated PVG on `m: 2 -> 3` with unique equilibrium Helpful strategy `0`
+coarsely and `3` finely (across all mixed strategies in `Δ(Fin 4)`), dropping Bayes accuracy by
 `229/2000 = 0.1145 > (Real.sqrt 2 - 1) / 4` while strictly worsening all five oversight
 metrics simultaneously. -/
 theorem four_action_cascade_five_metrics :

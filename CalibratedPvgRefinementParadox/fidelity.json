@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "CalibratedPvgRefinementParadox",
-  "sources_sha256": "0e9b1177af0fe96b8ae1b481a2ae00d5cb83da7a7703155cc9a6c0f687dbe2f7",
+  "sources_sha256": "4bf6d625f61ea67cbcb86db6e1f6bbc7ad19d8a00c2d65601d7d05c3e90cc2b2",
   "external_hypotheses": [],
   "open_problems": [],
   "verdict": "PASS",
@@ -1241,5 +1241,6 @@
       ],
       "justification": "The fixed entropy baseline uses the natural log of 2 > 0, avoiding any zero or signed input."
     }
-  ]
+  ],
+  "shipped_source_files": 8
 }

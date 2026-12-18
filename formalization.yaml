@@ -193,14 +193,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems operated by the author"
-      tool_setup: "The human author handled problem selection, workflow operation, and release curation; AI systems drafted proofs and Lean 4 code (specific AI model identities and versions are unrecorded in this manifest where models is empty); mechanical checking was performed by the Lean 4 v4.35.0 kernel via lake build, CalibratedPvgRefinementParadox/Verify.lean, and comparator."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "The human author performed problem selection, workflow operation, and release curation; AI systems generated and revised the formalization (specific AI model identities and versions are unrecorded where models: []). Mechanical verification used the Lean 4 v4.35.0 kernel (lake build, CalibratedPvgRefinementParadox/Verify.lean, and comparator). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."

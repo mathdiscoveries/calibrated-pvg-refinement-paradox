@@ -3,14 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "ab5560a3f27190d9a6b77ffebe8bbdc4a6687ea2bcf219486c9a34af291dcf29",
-      "source_lines": 11,
-      "reader_sha256": "dbad9c9e7e3b5ec378746d016a52289de1216d34c8b484b04aef12cf01cce86c",
-      "reader_lines": 12,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "CalibratedPvgRefinementParadox/Paradoxes.lean",
       "source_sha256": "c5b6e65aa80772c8d48eaba12e65b3f1ac06f9f103d8ff8107d1ffb4e41a1168",
       "source_lines": 1099,
@@ -174,6 +166,14 @@
       "reader_sha256": "e37fa595bb2d7c3f80163f610acaaca670f930454ff1ad7bb660366955ac248d",
       "reader_lines": 48,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "bf57dcde99c494f48714cca4ec38d238693f62536db765f2adec60571a7b894c",
+      "source_lines": 246,
+      "reader_sha256": "85557d7574b8249c5ea637ebad9706fd85a7f5d35be21eff69d24d46b75b9fed",
+      "reader_lines": 246,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

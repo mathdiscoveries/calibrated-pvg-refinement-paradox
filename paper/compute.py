@@ -242,7 +242,7 @@ def main():
     e = Emitter()
     half = HALF
 
-    # ---- Section 1 witness box (verbatim in the paper) ----
+    # ---- Section 7 witness box (verbatim in the paper) ----
     from fractions import Fraction as F
     q = (F(2, 3), F(1, 3), 0)
     P0, P1 = (0, F(49, 50), F(1, 50)), (F(1, 8), F(1, 3), F(13, 24))

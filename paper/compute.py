@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Exact recomputation of every number quoted in the paper.
+"""Check rational games, enclose constants and sample sharpness families.
 
-All game data are exact rationals.  Every exact rational witness is
-certified by exact rational arithmetic, and so is every outward decimal
-enclosure: a truncated series with an exact remainder bound for log loss,
-and squared integer or rational inequalities for the quadratic irrationals.
-Strict log-loss comparisons are also checked by exact rational power
-products.  Floating-point sample checks are used only for the irrational
-perturbation families and the profile grid behind the two sharpness
-results; they print nothing and no displayed number depends on them.
+For Theorems 9, 10, 15, 16 and 19, compute accuracies with fractions.
+For the log-loss comparisons, bound the series remainder with rationals
+and check the strict order independently with rational power products.
+Bound the sharp constants by squaring rational endpoints after rescaling.
+The perturbation and profile samples use floating point. In particular,
+the proof of Theorem 12 derives the coarse accuracy algebraically.
 Values are emitted through `ouropen_emit.Emitter`.
 """
 # Standard Library

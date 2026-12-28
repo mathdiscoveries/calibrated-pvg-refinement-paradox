@@ -24,6 +24,8 @@ lake env lean CalibratedPvgRefinementParadox/Verify.lean
 
 To verify `Challenge.lean` against `Solution.lean` via `comparator.json`, run the Lean `comparator` tool on `comparator.json` after building `Challenge` and `Solution`.
 
+The proof of linear_pvg_stackelberg_eq_best_nash uses finite_minimax_saddle, proved in Commitment.lean.
+
 ## Prior Work
 
 Related literature cited in the companion preprint or logged in the literature search:
@@ -38,7 +40,7 @@ Related literature cited in the companion preprint or logged in the literature s
 - M. Hardt, N. Megiddo, C. Papadimitriou, and M. Wootters, *Strategic classification*, ITCS (2016), `arXiv:1506.06980`.
 - Y. Kim and J. Lee, *Mitigating legibility tax with decoupled prover-verifier games* (2026), `arXiv:2602.23248`.
 - J. H. Kirchner, Y. Chen, H. Edwards, J. Leike, N. McAleese, and Y. Burda, *Prover-verifier games improve legibility of LLM outputs* (2024), `arXiv:2407.13692`.
-- Y.-J. Lee, *Fault-tolerant scalable oversight: exact minimax thresholds, sycophancy phase transitions, and complexity boundaries in prover-verifier and debate games*, Zenodo (2026), `doi:10.5281/zenodo.25069274`.
+- Yoon-Jong Lee, *Fault-tolerant scalable oversight: exact minimax thresholds, sycophancy phase transitions, and complexity boundaries in prover-verifier and debate games*, Zenodo (2026), `doi:10.5281/zenodo.25069274`.
 - E. Lehrer, D. Rosenberg, and E. Shmaya, *Signaling and mediation in games with common interests*, Games Econ. Behav. 68 (2010), 670-682, `doi:10.1016/j.geb.2009.08.007`.
 - J. Perdomo, T. Zrnic, C. Mendler-Dunner, and M. Hardt, *Performative prediction*, ICML (2020), `arXiv:2002.06673`.
 - M. D. Reid and R. C. Williamson, *Information, divergence and risk for binary experiments*, J. Mach. Learn. Res. 12 (2011), 731-817, `arXiv:0901.0356`.

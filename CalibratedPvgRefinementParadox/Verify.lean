@@ -14,7 +14,7 @@ Audits the 31 explicitly listed declarations in `CalibratedPvgRefinementParadox`
 theorems in `comparator.json` plus 16 helper lemmas; defs and `Sanity` not queried) via `#print axioms`.
 -/
 
--- Fifteen compared main theorems
+-- Fifteen compared theorems (12 main results and 3 supporting statements)
 #print axioms CalibratedPvgRefinementParadox.calibrated_metric_identities
 #print axioms CalibratedPvgRefinementParadox.fixed_laws_refinement_monotone
 #print axioms CalibratedPvgRefinementParadox.trivial_coarse_refinement_monotone

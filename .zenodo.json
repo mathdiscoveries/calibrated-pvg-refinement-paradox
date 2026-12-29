@@ -47,6 +47,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://arxiv.org/abs/1701.07602",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://doi.org/10.1007/BF01448847",
       "relation": "references",
       "resource_type": "publication-article"

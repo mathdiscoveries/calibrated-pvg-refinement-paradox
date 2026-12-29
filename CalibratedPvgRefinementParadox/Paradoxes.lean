@@ -80,7 +80,7 @@ private lemma eq_zero_of_mul_pos_nonpos {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) 
   have hx_pos : 0 < x := lt_of_le_of_ne hx (Ne.symm hne)
   linarith [mul_pos hx_pos hy]
 
-/-! ### Theorem 1(2): Minimal Helpful-Side 5-Metric Paradox (`2 -> 3`) -/
+/-! ### Theorem 9: Minimal Helpful-Side 5-Metric Paradox (`2 -> 3`) -/
 
 /-- Minimal Helpful-side calibrated refinement paradox `(nC = 2, nI = 1, m: 2 -> 3)`.
 With `P₀ = (0, 49/50, 1/50)`, `P₁ = (1/8, 1/3, 13/24)`, `q = (2/3, 1/3, 0)` and coarse merge
@@ -290,7 +290,7 @@ theorem helpful_minimal_paradox :
     hha_c, hha_f, by change helpfulAcc (P 1) (Q 0) < helpfulAcc (Pc 0) (Qc 0); linarith,
     hsa_c, hsa_f, by change sneakyAcc (Pc 0) (Qc 0) < sneakyAcc (P 1) (Q 0); linarith⟩
 
-/-! ### Theorem 1(3): Minimal Sneaky-Side 5-Metric Paradox (`3 -> 4`) -/
+/-! ### Theorem 10: Minimal Sneaky-Side 5-Metric Paradox (`3 -> 4`) -/
 
 /-- Minimal Sneaky-side calibrated refinement paradox `(nC = 1, nI = 2, m: 3 -> 4)`.
 With full-support distributions `20 p = (10, 1, 8, 1)`, `20 Q₀ = (1, 6, 7, 6)`,
@@ -539,7 +539,7 @@ theorem sneaky_minimal_paradox :
     hha_c, hha_f, by change helpfulAcc (P 0) (Q 1) < helpfulAcc (Pc 0) (Qc 0); linarith,
     hsa_c, hsa_f, by change sneakyAcc (Pc 0) (Qc 0) < sneakyAcc (P 0) (Q 1); linarith⟩
 
-/-! ### Theorem 3(a): 3-Helpful Full-Support Cascade Beating `(sqrt 2 - 1) / 4` -/
+/-! ### Theorem 15: 3-Helpful Full-Support Cascade Beating `(sqrt 2 - 1) / 4` -/
 
 /-- Explicit 3-Helpful full-support calibrated PVG on `m: 2 -> 3` with unique equilibrium Helpful
 strategy `0` coarsely and `2` finely (over all mixed strategies in `Δ(Fin 3)`), with accuracy
@@ -762,7 +762,7 @@ theorem three_action_cascade_beats_universal_bound :
   exact ⟨hPdist, hQdist, hcoarse_ex, hcoarse_uniq, hfine_ex, hfine_uniq,
     hba_c, hba_f, hdrop, hbeat⟩
 
-/-! ### Theorem 3(b): 4-Helpful 5-Metric Cascade Dropping Accuracy by `229/2000` -/
+/-! ### Theorem 16: 4-Helpful 5-Metric Cascade Dropping Accuracy by `229/2000` -/
 
 private lemma four_action_cascade_log_lt :
     logLossNats ![105 / 1000, 895 / 1000] ![66 / 100, 34 / 100] <

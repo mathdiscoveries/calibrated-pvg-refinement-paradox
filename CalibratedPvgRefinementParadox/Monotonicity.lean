@@ -305,7 +305,7 @@ private lemma fiber_log_le {ι : Type*} (s : Finset ι) (p q : ι → ℝ)
     rw [Finset.sum_add_distrib]
     linarith
 
-/-! ### Theorem 1(a): Fixed-Law Refinement Monotonicity -/
+/-! ### Proposition 4: Fixed-Law Refinement Monotonicity -/
 
 /-- Under fixed distributions `(p, q)`, any Blackwell refinement `π : Fin m → Fin k`
 never decreases Bayes 0-1 accuracy or Helpful acceptance and never increases Brier loss,
@@ -344,7 +344,7 @@ theorem fixed_laws_refinement_monotone {m k : ℕ} (π : Fin m → Fin k)
     (isProbDist_pushforward π hp) (isProbDist_pushforward π hq)
   refine ⟨hbayes, hbrier, hlog, ?_, ?_⟩ <;> linarith
 
-/-! ### Theorem 1(b): Trivial Coarse Alphabet (`k = 1`) Monotonicity -/
+/-! ### Corollary 5: Trivial Coarse Alphabet (`k = 1`) Monotonicity -/
 
 private lemma pushforward_fin1 {m : ℕ} (π : Fin m → Fin 1) {p : Fin m → ℝ}
     (hp : IsProbDist p) : pushforward π p = fun _ => 1 := by
@@ -397,7 +397,7 @@ theorem trivial_coarse_refinement_monotone {m : ℕ} (π : Fin m → Fin 1)
   rw [hp'1, hq'1, hba1, hbr1, hlg1, hha1, hsa1]
   exact ⟨rfl, hmono.1, rfl, hmono.2.1, rfl, hmono.2.2.1, rfl, hmono.2.2.2.1, rfl, hmono.2.2.2.2⟩
 
-/-! ### Theorem 1(c): Single-Helpful Binary-Coarse (`nC = 1, k = 2`) Monotonicity -/
+/-! ### Theorem 6: Single-Helpful Binary-Coarse (`nC = 1, k = 2`) Monotonicity -/
 
 private lemma scale_div_term (t a b : ℝ) :
     ((t * a) * (t * b)) / (t * a + t * b) = t * ((a * b) / (a + b)) := by
@@ -528,7 +528,7 @@ private lemma fin2_mix_towards_p_monotone (p q q' : Fin 2 → ℝ)
 
 /-- With a single Helpful strategy (`nC = 1`) and a binary coarse alphabet (`k = 2`),
 arbitrary Sneaky strategy sets (`nI ≥ 1`) and arbitrary mixed calibrated Nash equilibria
-never lose Bayes 0-1 accuracy, Brier score, log-loss, Helpful acceptance, or Sneaky
+never worsen Bayes 0-1 accuracy, Brier loss, log-loss, Helpful acceptance, or Sneaky
 rejection upon Blackwell refinement. -/
 theorem single_helpful_binary_coarse_monotone {m nI : ℕ}
     (π : Fin m → Fin 2)

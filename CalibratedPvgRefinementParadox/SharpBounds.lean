@@ -160,7 +160,7 @@ private lemma direct_switch_moment_bound {m : ℕ} {p p' q v : Fin m → ℝ}
     refine Finset.sum_congr rfl fun j _ => by ring
   linarith
 
-/-! ### Theorem 2(1a): Universal Arbitrary-Alphabet Bound `(sqrt 2 - 1) / 4` -/
+/-! ### Theorem 11: Universal Arbitrary-Alphabet Bound `(sqrt 2 - 1) / 4` -/
 
 private lemma pointwise_sqrt2_dual (r z : ℝ) (hr : 0 ≤ r) (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     max 0 (1 - r) - z ≤
@@ -305,7 +305,7 @@ theorem direct_switch_accuracy_drop_le {m k : ℕ} (π : Fin m → Fin k)
   have hmono := (fixed_laws_refinement_monotone π p q hp hq).1
   exact ⟨hfine, by linarith only [hfine, hmono]⟩
 
-/-! ### Theorem 2(1b): Exact Tightness of `(sqrt 2 - 1) / 4` at `m: 3 -> 4` -/
+/-! ### Theorem 12: Exact Tightness of `(sqrt 2 - 1) / 4` at `m: 3 -> 4` -/
 
 private lemma three_to_four_fine_gain {e : ℝ} (he_pos : 0 < e) (he_le : e ≤ 1 / 100) :
     let s2 : ℝ := Real.sqrt 2
@@ -637,7 +637,7 @@ theorem direct_switch_three_to_four_tight :
     dsimp only [s2]
     linarith
 
-/-! ### Theorem 2(2a): Binary-to-Ternary Direct-Switch Upper Bound `phi^{-5} = (5 * sqrt 5 - 11) / 2` -/
+/-! ### Theorem 13: Binary-to-Ternary Direct-Switch Upper Bound `phi^{-5} = (5 * sqrt 5 - 11) / 2` -/
 
 private lemma sum_sub_mul_le_tv_mul_range {m : ℕ} {q p' w : Fin m → ℝ}
     (hq : IsProbDist q) (hp' : IsProbDist p') {lo hi : ℝ}
@@ -1187,7 +1187,7 @@ theorem direct_switch_two_to_three_le_phi_neg_five (π : Fin 3 → Fin 2)
     rw [← hba_eq]
     exact two_to_three_ordered_bound π' p p' q v hp hp' hq hcal hdev horder'
 
-/-! ### Theorem 2(2b): Exact Tightness of `(5 * sqrt 5 - 11) / 2` at `m: 2 -> 3` -/
+/-! ### Theorem 14: Exact Tightness of `(5 * sqrt 5 - 11) / 2` at `m: 2 -> 3` -/
 
 private lemma two_to_three_fine_gain {e : ℝ} (he_pos : 0 < e) (he_le : e ≤ 1 / 100) :
     let s5 : ℝ := Real.sqrt 5

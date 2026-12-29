@@ -54,8 +54,21 @@ sources:
     id: "https://doi.org/10.1214/aoms/1177729032"
     type: paper
     location: "https://doi.org/10.1214/aoms/1177729032"
-    relationship: background
-    note: "Ann. Math. Statist. 24 (1953), 265-272. Classical comparison of experiments underlying fixed-law monotonicity."
+    relationship: adapts
+    note: "Ann. Math. Statist. 24 (1953), 265-272. Blackwell's theorem, as quoted in Rauh, Banerjee, Olbrich, Jost, Bertschinger and Wolpert, Theorem 1, says that one channel gives at least as high an optimal expected utility as another for every utility function and input distribution exactly when the other is a garbling of it. The original was not read. Proposition 4 (fixed_laws_refinement_monotone) treats the special case of deterministic coarsenings of two fixed laws on a finite alphabet, for five explicit metrics at equal priors, with a direct proof in Lean that does not use Blackwell's theorem. Theorem 18 (stackelberg_blackwell_monotone) carries monotonicity under deterministic coarsenings over to the Verifier-Leading Stackelberg and Best Mixed Nash values over randomized acceptance rules, for nonempty finite sets of Helpful and Sneaky laws and prior in [0,1]. The equivalence for stochastic garblings is not formalized."
+  - title: "Coarse-graining and the Blackwell order"
+    authors:
+      - "Johannes Rauh"
+      - "Pradeep Kr. Banerjee"
+      - "Eckehard Olbrich"
+      - "Jürgen Jost"
+      - "Nils Bertschinger"
+      - "David Wolpert"
+    id: "https://arxiv.org/abs/1701.07602"
+    type: paper
+    location: "https://arxiv.org/abs/1701.07602"
+    relationship: adapts
+    note: "Entropy 19 (2017), no. 10, 527, doi:10.3390/e19100527. Theorem 1 there states Blackwell's theorem, and is the statement of it cited here. Proposition 4 (fixed_laws_refinement_monotone) treats a special case of its garbling direction, deterministic coarsenings of two fixed laws on a finite alphabet, for five explicit metrics at equal priors, with a direct proof in Lean. Only Theorem 1 and the text around it were read."
   - title: "Zur Theorie der Gesellschaftsspiele"
     authors:
       - "John von Neumann"

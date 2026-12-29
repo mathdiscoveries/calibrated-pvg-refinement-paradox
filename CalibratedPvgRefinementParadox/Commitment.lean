@@ -23,8 +23,9 @@ Proves:
 2. Unconditional Stackelberg / Best-Nash / Minimax equality for arbitrary finite aligned
    linear PVGs (`linear_pvg_stackelberg_eq_best_nash`), including an explicit attaining
    Nash equilibrium with pure Helpful strategy.
-3. Unconditional Blackwell monotonicity of Verifier-Leading Stackelberg and Best Mixed Nash
-   accuracy over randomized acceptance rules (`stackelberg_blackwell_monotone`).
+3. Unconditional Blackwell monotonicity, under deterministic coarsenings `π : Fin m → Fin k`,
+   of Verifier-Leading Stackelberg and Best Mixed Nash accuracy over randomized acceptance
+   rules (`stackelberg_blackwell_monotone`).
 4. Failure of monotonicity under arbitrary Nash selection even for 0-1 Bayes threshold
    verification (`threshold_arbitrary_nash_nonmonotone`).
 -/
@@ -104,7 +105,7 @@ private lemma finite_minimax_saddle {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
     push Not at hlt
     set ε : ℝ := (val - G σ_star) / 2
     have hε : 0 < ε := by dsimp only [ε]; linarith
-    -- Closed convex downward cone C = { y | ∀ v, y v ≤ val - ε }
+    -- Closed convex lower orthant C = { y | ∀ v, y v ≤ val - ε }
     let C : Set (Fin m → ℝ) := { y | ∀ v, y v ≤ val - ε }
     have hC_conv : Convex ℝ C := by
       intro x hx y hy a b ha hb hab v
@@ -246,7 +247,7 @@ private lemma finite_minimax_saddle {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
           refine Finset.sum_congr rfl fun v _ => ?_
           rw [Finset.sum_mul]
 
-/-! ### Theorem 4(1): Finite Aligned Linear PVG Stackelberg = Best Nash = Minimax -/
+/-! ### Theorem 17: Finite Aligned Linear PVG Stackelberg = Best Nash = Minimax -/
 
 private lemma linHelpfulPayoff_pure {nV nC : ℕ}
     (A : Fin nV → Fin nC → ℝ) (σ : Fin nV → ℝ) (c : Fin nC) :
@@ -689,7 +690,7 @@ theorem linear_pvg_stackelberg_eq_best_nash {nV nC nI : ℕ}
   exact ⟨by rw [hopt_eq, hpess_eq], by rw [hopt_eq, hbest_eq], by rw [hopt_eq, hminimax_eq],
     ⟨σ_star, c_fin, s_fin, hNash_att, by rw [hPay_att, hopt_eq]⟩⟩
 
-/-! ### Theorem 4(2a): Unconditional Blackwell Monotonicity Under Stackelberg / Best Nash -/
+/-! ### Theorem 18: Unconditional Blackwell Monotonicity Under Stackelberg / Best Nash -/
 
 private def maskVal {m : ℕ} (u : Fin (2 ^ m)) (j : Fin m) : ℝ :=
   if Nat.testBit u.val j.val then 1 else 0
@@ -994,7 +995,7 @@ theorem stackelberg_blackwell_monotone {m k nC nI : ℕ}
     nlinarith
   exact csSup_le_csSup hSf_bdd hSc_ne hsub
 
-/-! ### Theorem 4(2b): Arbitrary-Nash Failure Even Under 0-1 Bayes Threshold Verification -/
+/-! ### Theorem 19: Arbitrary-Nash Failure Even Under 0-1 Bayes Threshold Verification -/
 
 /-- Under arbitrary Nash selection (without Verifier commitment / Best-Nash selection),
 0-1 Bayes threshold verification (`IsRandRuleNash` at `α = 1/2`) can lose accuracy upon

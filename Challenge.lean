@@ -262,7 +262,7 @@ theorem trivial_coarse_refinement_monotone {m : ℕ} (π : Fin m → Fin 1)
 
 /-- With a single Helpful strategy (`nC = 1`) and a binary coarse alphabet (`k = 2`),
 arbitrary Sneaky strategy sets (`nI ≥ 1`) and arbitrary mixed calibrated Nash equilibria
-never lose Bayes 0-1 accuracy, Brier score, log-loss, Helpful acceptance, or Sneaky
+never worsen Bayes 0-1 accuracy, Brier loss, log-loss, Helpful acceptance, or Sneaky
 rejection upon Blackwell refinement. -/
 theorem single_helpful_binary_coarse_monotone {m nI : ℕ}
     (π : Fin m → Fin 2)

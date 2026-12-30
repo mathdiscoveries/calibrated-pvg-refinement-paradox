@@ -1,4 +1,4 @@
-# CalibratedPvgRefinementParadox (Lean 4)
+# Calibrated verifier refinement paradox and commitment resolution in prover-verifier games (Lean 4)
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 

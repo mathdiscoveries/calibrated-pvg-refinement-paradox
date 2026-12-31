@@ -87,7 +87,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1007/s001820300142"
     relationship: background
-    note: "Int. J. Game Theory 32 (2003), 17-31. Related background on classes of games where extra information helps every player."
+    note: "Int. J. Game Theory 32 (2003), 17-31. Related background on a general class of games where extra information helps every player."
   - title: "Value of information in noncooperative games"
     authors:
       - "Nils Bertschinger"

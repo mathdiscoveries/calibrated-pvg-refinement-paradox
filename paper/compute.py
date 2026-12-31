@@ -191,10 +191,12 @@ def strictly_worse(e, tag, pc, qc, pf, qf):
 def elimination_margins(rows, q):
     """Successive-elimination margins for Helpful rows on one Sneaky law.
 
-    Row i+1 beats row i against every calibrated report induced by a
-    mixture of rows i..end when every coordinate where the difference is
-    positive is minimized at row i and every coordinate where it is negative
-    is maximized at row i; the margin is then the gain evaluated at row i.
+    When every changing coordinate has positive total mass throughout the
+    convex hull of rows i..end, and every coordinate where row i+1 - row i
+    is positive (negative) is minimized (maximized) at row i across rows
+    i..end, the gain at row i is a lower bound on the gain against every
+    calibrated report induced by a mixture of rows i..end. Row i+1 strictly
+    beats row i throughout that hull when this lower bound is positive.
     """
     out = []
     for i in range(len(rows) - 1):

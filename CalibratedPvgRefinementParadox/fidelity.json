@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "econ-finance",
-  "sources_sha256": "285a5255d0c06f0b4d2b33377b97d8a3aacf3225c6bb0d86c7ed038d11388935",
+  "sources_sha256": "1964f7425f0118d9888529ddf097165aff9351bc3fd918419f51209a3662e4ef",
   "scope": {
     "axiom_reports": 31,
     "compared_theorems": 15,
@@ -748,5 +748,6 @@
   "verdict": "PASS",
   "blocking_reds": 0,
   "external_hypotheses": [],
-  "open_problems": []
+  "open_problems": [],
+  "shipped_source_files": 8
 }

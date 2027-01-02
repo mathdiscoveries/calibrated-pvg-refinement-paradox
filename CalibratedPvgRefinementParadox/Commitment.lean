@@ -21,8 +21,8 @@ import Mathlib.Tactic.Push
 Proves:
 1. Finite von Neumann minimax saddle existence via Hahn-Banach separation.
 2. Unconditional Stackelberg / Best-Nash / Minimax equality for arbitrary finite aligned
-   linear PVGs (`linear_pvg_stackelberg_eq_best_nash`), including an explicit attaining
-   Nash equilibrium with pure Helpful strategy.
+   linear PVGs (`linear_pvg_stackelberg_eq_best_nash`), including the existence of
+   an attaining mixed Nash equilibrium with a pure Helpful strategy.
 3. Unconditional Blackwell monotonicity, under deterministic coarsenings `π : Fin m → Fin k`,
    of Verifier-Leading Stackelberg and Best Mixed Nash accuracy over randomized acceptance
    rules (`stackelberg_blackwell_monotone`).
@@ -342,8 +342,8 @@ private lemma linVerifierPayoff_eq_matrix {nV nC nI : ℕ}
 /-- Finite Aligned Linear PVG Value Identity: for any nonempty finite action sets
 `Fin nV`, `Fin nC`, `Fin nI`, arbitrary payoff matrices `A, B`, and any prior `α ∈ [0, 1]`,
 optimistic and pessimistic Verifier-Leading Stackelberg values coincide, equal the Best Mixed
-Nash Equilibrium value, equal the explicit `max_c inf_s max_v` minimax value, and are attained
-by an explicit Mixed Nash Equilibrium `(σ*, pureDist c*, s*)` with pure Helpful strategy. -/
+Nash Equilibrium value, equal the explicit `max_c inf_s max_v` minimax value, and there exists
+a Mixed Nash Equilibrium `(σ, pureDist c, s)` with pure Helpful strategy that attains them. -/
 theorem linear_pvg_stackelberg_eq_best_nash {nV nC nI : ℕ}
     (hnV : 0 < nV) (hnC : 0 < nC) (hnI : 0 < nI)
     (A : Fin nV → Fin nC → ℝ) (B : Fin nV → Fin nI → ℝ)
@@ -584,7 +584,7 @@ theorem linear_pvg_stackelberg_eq_best_nash {nV nC nI : ℕ}
       ⟨V_star, by rintro r ⟨σ, hσ, rfl⟩; exact hg_le σ hσ⟩
     exact le_antisymm (csSup_le hne (by rintro r ⟨σ, hσ, rfl⟩; exact hg_le σ hσ))
       (le_csSup hbdd ⟨σ_star, hσc_dist c_star, hg_star_eq.symm⟩)
-  -- Step 3: Construct an explicit attaining Mixed Nash Equilibrium `(σ_star, pureDist c_fin, s_fin)`
+  -- Step 3: Show that an attaining Mixed Nash Equilibrium `(σ_star, pureDist c_fin, s_fin)` exists
   have hNash_exists : ∃ (c_fin : Fin nC) (s_fin : Fin nI → ℝ),
       IsLinearPvgNash A B α σ_star (pureDist c_fin) s_fin ∧
       linVerifierPayoff A B α σ_star (pureDist c_fin) s_fin = V_star := by

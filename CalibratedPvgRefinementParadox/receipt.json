@@ -646,10 +646,10 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CalibratedPvgRefinementParadox/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "285a5255d0c06f0b4d2b33377b97d8a3aacf3225c6bb0d86c7ed038d11388935",
+  "sources_sha256": "1964f7425f0118d9888529ddf097165aff9351bc3fd918419f51209a3662e4ef",
   "per_file_sha256": {
     "CalibratedPvgRefinementParadox.lean": "5bb34fed5d34973241cdf576475b1b3cb688e49f1b5cc150a8258c6f647adbe5",
-    "CalibratedPvgRefinementParadox/Commitment.lean": "a7cf4e09445b670357cfdfdca64d937f336c95c2379547280fb8119aac520f67",
+    "CalibratedPvgRefinementParadox/Commitment.lean": "a9ffe236ff8120893ec13e6b6b880349101af8e04ba3f0f9622063d370aa1413",
     "CalibratedPvgRefinementParadox/Defs.lean": "21023d5a133dee0115e0f810f100888001d9cec442b44a96caa7d1e1c3092f75",
     "CalibratedPvgRefinementParadox/Monotonicity.lean": "fe4abcf13677b609cdf5d7ecbe68877afe461794d867664352e8eec27d931554",
     "CalibratedPvgRefinementParadox/Paradoxes.lean": "0a21d2555082f4c94be11542162267d52166c548396dbcc8fbd77d7dfb779491",
@@ -660,7 +660,7 @@
   "inputs_sha256": {
     "CalibratedPvgRefinementParadox/Verify.lean": "0c7cbc2eb97f6db47ccf614569c993a8894b72a1567293edf52c616014ab33a8",
     "CalibratedPvgRefinementParadox.lean": "5bb34fed5d34973241cdf576475b1b3cb688e49f1b5cc150a8258c6f647adbe5",
-    "CalibratedPvgRefinementParadox/Commitment.lean": "a7cf4e09445b670357cfdfdca64d937f336c95c2379547280fb8119aac520f67",
+    "CalibratedPvgRefinementParadox/Commitment.lean": "a9ffe236ff8120893ec13e6b6b880349101af8e04ba3f0f9622063d370aa1413",
     "CalibratedPvgRefinementParadox/Defs.lean": "21023d5a133dee0115e0f810f100888001d9cec442b44a96caa7d1e1c3092f75",
     "CalibratedPvgRefinementParadox/Monotonicity.lean": "fe4abcf13677b609cdf5d7ecbe68877afe461794d867664352e8eec27d931554",
     "CalibratedPvgRefinementParadox/Paradoxes.lean": "0a21d2555082f4c94be11542162267d52166c548396dbcc8fbd77d7dfb779491",

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fin.VecNotation
 
 /-!
-# Palomar Challenge: Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games
+# Palomar Challenge: Calibrated verifier refinement paradox and commitment resolution in prover-verifier games
 
 Definitions verbatim as in `CalibratedPvgRefinementParadox/Defs.lean`; fifteen compared
 theorems matched by `Solution.lean` via `comparator.json`.

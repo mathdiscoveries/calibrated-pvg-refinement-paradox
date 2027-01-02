@@ -8,7 +8,7 @@ module
 public import CalibratedPvgRefinementParadox
 
 /-!
-# Palomar Solution: Calibrated Verifier Refinement Paradox, Sharp Two-Action Constants, Cascade Amplification, and Commitment Resolution in Prover-Verifier Games
+# Palomar Solution: Calibrated verifier refinement paradox and commitment resolution in prover-verifier games
 
 Re-exports the definitions of `CalibratedPvgRefinementParadox/Defs.lean` and all fifteen
 proved theorems matching `Challenge.lean` and `comparator.json`:
